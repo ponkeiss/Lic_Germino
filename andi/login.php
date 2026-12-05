@@ -17,9 +17,20 @@
         <button type="submit" name="login">Login</button>
     </form>
     <?php
+        require_once __DIR__ . '/../Axel/funciones_db.php';
         if ( $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login']) ) {
             $user = strval($_POST['user']);
             $pass = strval($_POST['pass']);
+            // validar si usuario y contrasena coinciden con la base de datos
+            $val = encontrar_admin($user, $pass);
+            if ( $val ){
+                // enviar a la pagina de admin
+                header("location: pagina_admin");
+                exit();
+            }else{
+                // rechazar operacion y marcar error
+                exit("Usuario o password incorecto");
+            }
         }
     ?>
 </body>

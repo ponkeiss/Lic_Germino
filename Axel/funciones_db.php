@@ -84,6 +84,6 @@
         $consulta->execute([
             $encuesta_ID,
             $aplicaciones_ID
-        ])
+        ]);
     }
 ?>
