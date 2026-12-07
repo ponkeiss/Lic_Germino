@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registros</title>
+</head>
+<body>
+    <header class="titulo">
+        <h1>Registros de administradores</h1>
+    </header>
+    <main class="cuerpo">
+        <form method="POST" action="" enctype="multipart/form-data">
+            <div class="formulario">
+                <label for="user">Ingrese un usuario:</label>
+                <input type="text" name="user" id="user" required>
+                <br>
+                <label for="contra">Ingrese la contraseña:</label>
+                <input type="text" name="contra" id="contra" required>
+                <br>
+                <label for="img">Ingrse una imagen(opcional):</label>
+                <input type="file" name="img" id="img" accept="image/jpeg, image/png, image/webp, image/jpg, image/gif">
+                <br>
+            </div>
+            <div class="boton">
+                <button type="submit" name="registrar">Registrar</button>
+            </div>
+        </form>
+    </main>
+    <footer>
+        (menu)
+    </footer>
+</body>
+</html>

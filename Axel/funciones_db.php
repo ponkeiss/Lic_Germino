@@ -37,7 +37,8 @@
     function intrefar_app_encuesta(){
         global $conexion;
 
-        $sql="SELECT nombre FROM aplicaciones";
+        $sql="SELECT nombre FROM aplicaciones
+        WHERE agregado=1";
 
         $consulta=$conexion->query($sql);
 
@@ -75,15 +76,40 @@
             $hr_no_produc
         ]);
 
-        //
-        $sql2="INSERT detalle_encuesta(encuesta_ID, aplicaciones_ID) VALUES
+        //Encontrar la ultima encuesta realizada
+        $sql2="SELECT id FROM encuesta
+        ORDER BY id DESC
+        LIMIT 1";
+
+        $consulta2=$conexion->query($sql2);
+
+        $id_encuesta=$consulta2->fetch(PDO::FETCH_ASSOC);
+
+        //Encontrar los id de las aplicaciones
+        $sql3="SELECT id FROM aplicaciones
+        WHERE nombre = ?";
+        $id_apps=[];
+        $i=0;
+        $consulta3=$conexion->prepare($sql3);
+        foreach($apps_usadas as $app_usada){
+            $consulta3->execute([
+                $app_usada
+            ]);
+            $id_apps[$i]$consulta3->fetchAll(PDO::FETCH_ASSOC);
+            $i++;   
+        }
+
+        //insertar las aplicaciones con las encuesta con la que iba
+        $sql="INSERT detalle_encuesta(encuesta_ID, aplicaciones_ID) VALUES
         (?,?)";
 
         $consulta=$conexion->prepare($sql);
 
-        $consulta->execute([
-            $encuesta_ID,
-            $aplicaciones_ID
-        ])
+        foreach($id_apps as $id_app){
+            $consulta->execute([
+                $id_encuesta,
+                $id_app
+            ]);
+        }
     }
 ?>
