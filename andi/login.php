@@ -25,7 +25,7 @@
             $val = encontrar_admin($user, $pass);
             if ( $val ){
                 // enviar a la pagina de admin
-                header("location: pagina_admin");
+                header("location: /../Lic_Germino/Axel/pagina_admin.php");
                 exit();
             }else{
                 // rechazar operacion y marcar error
