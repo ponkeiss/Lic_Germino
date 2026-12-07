@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Encuesta</title>
+</head>
+<body>
+    <header>
+        <h1>Encuesta sobre el uso de dispositivos móviles</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Encuesta</h2>
+            <form action="encuesta.php" method="POST">
+                <section>
+                    <h3>Datos generales</h3>
+                    <label>Ingresa tu edad:</label>
+                    <input type="number" name="edad" min=0 required>
+                    <br><br>
+                    <label>¿Cuál es tu sexo?</label>
+                    <br>
+                    <input type="radio" name="sexo" value="femenino">
+                    <label>Femenino</label>
+                    <input type="radio" name="sexo" value="masculino">
+                    <label>Masculino</label>
+                    <br><br>
+                    <label>¿Cuál es tu grado academico actual?</label>
+                    <br>
+                    <select name="gra" required>
+                        <option value="" selected hidden>Selecciona</option>
+                        <option value="ninguno">Ninguno</option>
+                        <option value="secundaria">Secundaria</option>
+                        <option value="preparatoria">Preparatoria</option>
+                        <option value="universidad">Universidad</option>
+                    </select>
+                </section>
+                <section>
+                    <h3>Uso del celular</h3>
+                    <label>¿Cuántas horas pasas en pantalla al día?</label>
+                    <br>
+                    <input type="number" name="horas_pantalla" min=0 required>
+                    <br><br>
+                    <label>¿Cuántas horas de las que usas el celular son para aplicaciones productivas?</label>
+                    <br>
+                    <input type="number" name="horas_pro" min=0 required>
+                    <br><br>
+                    <label>¿Cuántas horas de las que usas el celular son para aplicaciones no productivas?</label>
+                    <br>
+                    <input type="number" name="horas_nopro" min=0 required>
+                    <br><br>
+                    <label>¿Cuáles son las aplicaciones que mas usas?</label>
+                    <br>
+                    AXEL AQUI TE DEJO EL ESPACIO :)
+                    <select id="apps" name="apps[]" multiple>
+                        <option value="tiktok">TikTok</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="youtube">Los Cabos</option>
+                        <option value="Mazatládn">Mazatlán</option>
+                        <option value="Huatulco">Huatulco</option>
+                        <option value="Puerto Escondido">Puerto Escondido</option>
+                    </select>
+                    <br><br>
+                    <label>¿Cuántas de las aplicaciones que mas usas son productivas?</label>
+                    <br>
+                    <input type="number" name="apps_pro" min=0 required>
+                    <br><br>
+                    <label>¿Cuántas de las aplicaciones que mas usas no son productivas?</label>
+                    <br>
+                    <input type="number" name="apps_nopro" min=0 required>
+                    <br><br>
+                    <label>¿A qué edad tuviste tu primer celular?</label>
+                    <br>
+                    <input type="number" name="edcel" min=0 required>
+                    <br><br>
+                </section>
+                <section>
+                    <h3>Hábitos y rendimiento</h3>
+                    <label>¿Consideras que el celular afecta tu rendimiento escolar?</label>
+                    <br>
+                    <select name="ren" required>
+                        <option value="" selected hidden>Selecciona</option>
+                        <option value="si">Si</option>
+                        <option value="no">No</option>
+                        <option value="medianamente">Medianamente</option>
+                        <option value="noaplica">No aplica</option>
+                    </select>
+                    <br><br>
+                    <label>¿Consideras que el celular afecta tu horario de sueño?</label>
+                    <br>
+                    <select name="sue" required>
+                        <option value="" selected hidden>Selecciona</option>
+                        <option value="nada">Nada</option>
+                        <option value="poco">Poco</option>
+                        <option value="mucho">Mucho</option>
+                    </select>
+                    <br><br>
+                    <label>¿Utilizas el celular antes de dormir?</label>
+                    <br>
+                    <input type="radio" name="uso_dor" value="si">
+                    <label>Si</label>
+                    <input type="radio" name="uso_dor" value="no">
+                    <label>No</label>
+                    <input type="radio" name="uso_dor" value="a veces">
+                    <label>A veces</label>
+                    <br><br>
+                    <label>¿Cómo te sientes cuando no tienes tu celular?</label>
+                    <br>
+                    <select name="sen" required>
+                        <option value="" selected hidden>Selecciona</option>
+                        <option value="mal">Mal</option>
+                        <option value="normal">Normal</option>
+                        <option value="bien">Bien</option>
+                    </select>
+                    <br><br>
+                    <label>¿Cuál es el uso principal que le das al celular?</label>
+                    <br>
+                    <select name="uso" required>
+                        <option value="" selected hidden>Selecciona</option>
+                        <option value="entretenimiento">Entretenimiento</option>
+                        <option value="estudio">Estudio</option>
+                        <option value="trabajo">Trabajo</option>
+                    </select>
+                    <br><br>
+                    <label>¿De que forma usas el celular?</label>
+                    <br>
+                    <select name="mod" required>
+                        <option value="" selected hidden>Selecciona</option>
+                        <option value="saludable">Saludable</option>
+                        <option value="moderada">Moderada</option>
+                        <option value="excesivo">Excesivo</option>
+                    </select>
+                    <br><br>
+                </section>
+                <button type="submit" name="enviar">Enviar encuesta</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>Proyecto final - Quinto semestre</p>
+    </footer>
+</body>
+</html>
