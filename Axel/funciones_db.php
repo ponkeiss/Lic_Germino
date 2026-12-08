@@ -95,7 +95,7 @@
             $consulta3->execute([
                 $app_usada
             ]);
-            $id_apps[$i]$consulta3->fetchAll(PDO::FETCH_ASSOC);
+            $id_apps[$i]=$consulta3->fetchAll(PDO::FETCH_ASSOC);
             $i++;   
         }
 
@@ -111,5 +111,51 @@
                 $id_app
             ]);
         }
+    }
+
+    //mostrar tablas
+    function encuesta(){
+        global $conexion;
+
+        $sql="SELECT * FROM encuesta";
+
+        $consulta=$conexion->query($sql);
+
+        $encuesta=$consulta->fetchAll(PDO::FETCH_ASSOC);
+
+        return $encuesta;
+    }
+    function aplicaciones(){
+        global $conexion;
+
+        $sql="SELECT * FROM aplicaciones";
+
+        $consulta=$conexion->query($sql);
+
+        $aplicaciones=$consulta->fetchAll(PDO::FETCH_ASSOC);
+
+        return $aplicaciones;
+    }
+    function administradores(){
+        global $conexion;
+
+        $sql="SELECT * FROM administradores";
+
+        $consulta=$conexion->query($sql);
+
+        $administradores=$consulta->fetchAll(PDO::FETCH_ASSOC);
+
+        return $administradores;
+    }
+    function detalle_encuesta(){
+        global $conexion;
+
+        $sql="SELECT * FROM detalle_encuesta";
+
+        $consulta=$conexion->query($sql);
+
+        $detalle_encuesta=$consulta->fetchAll(PDO::FETCH_ASSOC);
+
+        return $detalle_encuesta;
     }
 ?>
