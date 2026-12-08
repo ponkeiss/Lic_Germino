@@ -1,4 +1,4 @@
-//Pagina de Bienvenida de admins
+<!-- Pagina de Bienvenida de admins -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
