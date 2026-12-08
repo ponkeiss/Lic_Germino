@@ -157,5 +157,9 @@
         $detalle_encuesta=$consulta->fetchAll(PDO::FETCH_ASSOC);
 
         return $detalle_encuesta;
+        $consulta->execute([
+            $encuesta_ID,
+            $aplicaciones_ID
+        ]);
     }
 ?>
