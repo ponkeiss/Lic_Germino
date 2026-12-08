@@ -38,7 +38,6 @@ descripcion			text			null,
 agregado			tinyint(1) 		not null default 1
 );
 
-
 create table detalle_encuesta(
 ID 					int				primary key auto_increment,
 encuesta_ID			int				not null,

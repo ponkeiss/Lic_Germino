@@ -1,4 +1,7 @@
-
+<?php
+    require_once '../Axel/funciones_db.php';
+    $apps=intrefar_app_encuesta();
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -51,16 +54,17 @@
                     <br><br>
                     <label>¿Cuáles son las aplicaciones que mas usas?</label>
                     <br>
-                    AXEL AQUI TE DEJO EL ESPACIO :)
-                    <select id="apps" name="apps[]" multiple>
-                        <option value="tiktok">TikTok</option>
-                        <option value="facebook">Facebook</option>
-                        <option value="instagram">Instagram</option>
-                        <option value="youtube">Los Cabos</option>
-                        <option value="Mazatládn">Mazatlán</option>
-                        <option value="Huatulco">Huatulco</option>
-                        <option value="Puerto Escondido">Puerto Escondido</option>
-                    </select>
+                    <?php  if (count($apps)>0): ?>
+                        <select id="apps" name="apps[]" multiple>
+                            <?php foreach ($apps as $app): ?>
+                               <option value=<?=e($app["nombre"])?>><?=e($app["nombre"])?></option> 
+                            <?php endforeach; ?>
+                        </select>
+                    <?php else:?>
+                        <div class="no">
+                            <label for="">No se an añadido apps</label>
+                        </div>
+                    <?php endif;?>
                     <br><br>
                     <label>¿Cuántas de las aplicaciones que mas usas son productivas?</label>
                     <br>
