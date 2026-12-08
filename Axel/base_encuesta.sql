@@ -6,7 +6,7 @@ create table administradores(
 ID 			int		 			primary 	key auto_increment,
 usuario	varchar(45)			not null unique,
 contrasena	varchar(225) 		not null,
-imagen		varchar(225)		null	default 'img/gato.gpnj'
+imagen		varchar(225)		null	default 'img/gato_german.jpg'
 );
 
 
