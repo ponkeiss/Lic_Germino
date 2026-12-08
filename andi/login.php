@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
     <!-- PAGINA DE LOGIN PARA USUARIOS ADMINISTRADORES -->
     <form method="POST" action="">
+        <h1>LOGIN</h1>
+        <br>
         <label for="user">Usuario:</label>
         <input type="string" step="any" name="user" id="user" required>
         <br>
@@ -16,8 +19,14 @@
         <br><br>
         <button type="submit" name="login">Login</button>
     </form>
+    <footer class="btn_reg">
+        <a href="bienvenida.php">
+            <button type="submit" name="regresar">Regresar</button>
+        </a>
+    </footer>
     <?php
         require_once __DIR__ . '/../Axel/funciones_db.php';
+        // para logear gg
         if ( $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login']) ) {
             $user = strval($_POST['user']);
             $pass = strval($_POST['pass']);
@@ -32,6 +41,7 @@
                 exit("Usuario o password incorecto");
             }
         }
+        
     ?>
 </body>
 </html>
