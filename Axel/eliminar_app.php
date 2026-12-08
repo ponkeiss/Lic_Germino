@@ -32,6 +32,38 @@
                 <button type="submit" name="registrar">Registrar</button>
             </div>
         </form>
+        <div class="tabla">
+            <h3>Aplicaciones</h3>
+            <?php  if (count($aplicaciones)>0): ?>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>zona_productiva</th>
+                            <th>Descripcion</th>
+                            <th>Agregado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php foreach ($aplicaciones as $aplicacion): ?>
+                            <tr>
+                                <td><?= e($aplicacion["ID"]) ?></td>
+                                <td><?= e($aplicacion["nombre"]) ?></td>
+                                <td><?= e($aplicacion["zona_productiva"]) ?></td>
+                                <td><?= e($aplicacion["descripcion"]) ?></td>
+                                <td><?= e($aplicacion["agregado"]) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else:?>
+                <div class="no">
+                    <label for="">No se encontro ningun registro</label>
+                </div>
+            <?php endif;?>
+        </div>
     </main>
     <footer>
         (menu)

@@ -27,6 +27,36 @@
                 <button type="submit" name="registrar">Registrar</button>
             </div>
         </form>
+        <div class='tabla'>
+            <h3>Administradores</h3>
+            <?php  if (count($administradores)>0): ?>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>contraseña</th>
+                            <th>Imagen</th>
+                        </tr>
+                    </thead>
+                
+                    <tbody>
+                        <?php foreach ($administradores as $administrador): ?>
+                            <tr>
+                                <td><?= e($administrador["ID"]) ?></td>
+                                <td><?= e($administrador["usuario"]) ?></td>
+                                <td><?= e($administrador["contrasena"]) ?></td>
+                                <td><?= e($administrador["imagen"]) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else:?>
+                <div class="no">
+                    <label for="">No se encontro ningun registro</label>
+                </div>
+            <?php endif;?>
+        </div>
     </main>
     <footer>
         (menu)
