@@ -1,6 +1,6 @@
 <?php
     require_once '../Axel/funciones_db.php';
-    $apps=intrefar_app_encuesta();
+    $apps=intregar_app_encuesta();
 ?>
 <!DOCTYPE html>
 <html lang="es">

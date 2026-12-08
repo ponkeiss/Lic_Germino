@@ -34,7 +34,7 @@
     }
 
     //Encuesta
-    function intrefar_app_encuesta(){
+    function intregar_app_encuesta(){
         global $conexion;
 
         $sql="SELECT nombre FROM aplicaciones
