@@ -8,6 +8,14 @@
 <body>
     <header class="titulo">
         <h1>Registros de administradores</h1>
+        <div class="menu_crud">
+            <li>
+                <a href="agregar_admin.php">Registrar administradores</a>
+                <a href="eliminar_admin.php">Eliminar administradores</a>
+                <a href="agregar_app.php">Agregar aplicaciones</a>
+                <a href="eliminar_app.php">Eliminar aplicaciones</a>
+            </li>
+        </div>
     </header>
     <main class="cuerpo">
         <form method="POST" action="" enctype="multipart/form-data">
