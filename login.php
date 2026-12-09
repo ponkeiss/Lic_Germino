@@ -26,7 +26,7 @@
     </footer>
     <?php
         session_start();
-        require_once __DIR__ . '/../Axel/funciones_db.php';
+        require_once __DIR__ . '/../funciones_db.php';
         // para logear gg
         if ( $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login']) ) {
             $user = strval($_POST['user']);
@@ -38,7 +38,7 @@
                 session_regenerate_id(true);
                 $_SESSION['datos']=$val;
                 // enviar a la pagina de admin
-                header("location: /../Lic_Germino/Axel/pagina_admin.php");
+                header("location: /../Lic_Germino/pagina_admin.php");
                 exit();
             }else{
                 // rechazar operacion y marcar error

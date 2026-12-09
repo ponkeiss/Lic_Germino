@@ -6,7 +6,7 @@
         }
 
         if (isset($_POST["encuesta"])) {
-            header("Location: ../dani/encuesta.php");
+            header("Location: ../encuesta.php");
             exit();
         }
     }

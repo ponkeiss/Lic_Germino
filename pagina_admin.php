@@ -6,7 +6,7 @@
     if (!isset($_SESSION['datos']['autenticado']) ||
         $_SESSION['datos']['autenticado'] !== true) {
 
-        header("Location: ../andi/login.php");
+        header("Location: ../login.php");
         exit();
     }
     */
@@ -40,13 +40,13 @@
         <nav class="navegacion" aria-label="Navegación principal">
             <ul>
                 <li class="list active">
-                    <a href="index.html" aria-current="page">
+                    <a href="pagina_admin.php" aria-current="page">
                         <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
                         <span class="text">Inicio</span>
                     </a>
                 </li>
                 <li class="list">
-                    <a href="perfil.html">
+                    <a href="catalogo_admin.php">
                         <span class="icon">
                             <ion-icon name="person-outline"></ion-icon>
                         </span>

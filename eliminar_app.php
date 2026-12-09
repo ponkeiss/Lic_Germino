@@ -7,7 +7,7 @@
     if (!isset($_SESSION['datos']['autenticado']) ||
         $_SESSION['datos']['autenticado'] !== true) {
 
-        header("Location: ../andi/login.php");
+        header("Location: ../login.php");
         exit();
     }
     */

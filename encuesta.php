@@ -1,5 +1,5 @@
 <?php
-    require_once '../Axel/funciones_db.php';
+    require_once '../funciones_db.php';
     $apps=intregar_app_encuesta();
 ?>
 <!DOCTYPE html>

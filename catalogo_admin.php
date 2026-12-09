@@ -1,5 +1,5 @@
 <?php
-    require_once '../Axel/funciones_db.php';
+    require_once '../funciones_db.php';
     $apps=intregar_app_encuesta();
 ?>
 <!DOCTYPE html>
@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo de preguntas</title>
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
     <header>

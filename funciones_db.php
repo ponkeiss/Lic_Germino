@@ -49,7 +49,7 @@
                 return false;
             }
         }catch(PDOException $e){
-            error_log("Erro al encontrar el administrador en encontrar_admin(): ". $e->getMessage());
+            error_log("Error al encontrar el administrador en encontrar_admin(): ". $e->getMessage());
             return false;
         }
     }

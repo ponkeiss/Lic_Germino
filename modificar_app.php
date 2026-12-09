@@ -2,12 +2,12 @@
     require_once "crud.php";
     require_once "bd_admin.php";
     session_start();
-    $administradores=administradores();
+    $aplicaciones=aplicaciones();
     /*
     if (!isset($_SESSION['datos']['autenticado']) ||
         $_SESSION['datos']['autenticado'] !== true) {
 
-        header("Location: ../andi/login.php");
+        header("Location: ../login.php");
         exit();
     }
     */
@@ -33,45 +33,54 @@
             </li>
         </div>
         <p>
-            Ojo solo se podra modicar el nombre del usuario si no existe otro igual y la imagen
+            Se modirficara cual dato, el nombre solo si no hay otro igual
         </p>
     </header>
     <main class="cuerpo">
-        <form method="POST" action="" enctype="multipart/form-data">
+        <form method="POST" action="">
             <div class="formulario">
-                <label for="user">Ingrese un usuario que desea modificar:</label>
-                <input type="text" name="user" id="user" required>
+                <label for="app">Ingrese el nombre de la aplicacion que desea modificar:</label>
+                <input type="text" name="app" id="app" required>
                 <br>
-                <label for="user">Ingrese el nuevo usuario:</label>
-                <input type="text" name="user" id="user" required>
+                <label for="app">Ingrese nuevo nombre:</label>
+                <input type="text" name="app" id="app" required>
                 <br>
-                <label for="img">Ingrse la nueva imagen:</label>
-                <input type="file" name="img" id="img" accept="image/jpeg, image/png, image/webp, image/jpg, image/gif">
+                <label for="des">Nueva descripcion o añadir descripcion:</label>
+                <textarea name="des" id="des"></textarea>
+                <br>
+                <label for="contra">¿Es productiva la aplicacion?</label>
+                <select name="pro" required>
+                    <option value="" selected hidden>Selecciona</option>
+                    <option value="productivo">Si</option>
+                    <option value="no productivo">No</option>
+                </select>
                 <br>
             </div>
             <div class="boton">
-                <button type="submit" name="registrar">Registrar</button>
+                <button type="submit" name="agregar">agregar</button>
             </div>
         </form>
-        <div class='tabla'>
-            <h3>Administradores</h3>
-            <?php  if (count($administradores)>0): ?>
+        <div class="tabla">
+            <h3>Aplicaciones</h3>
+            <?php  if (count($aplicaciones)>0): ?>
                 <table>
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Usuario</th>
-                            <th>contraseña</th>
-                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>zona_productiva</th>
+                            <th>Descripcion</th>
+                            <th>Agregado</th>
                         </tr>
                     </thead>
-                
+
                     <tbody>
-                        <?php foreach ($administradores as $administrador): ?>
+                        <?php foreach ($aplicaciones as $aplicacion): ?>
                             <tr>
-                                <td><?= e($administrador["ID"]) ?></td>
-                                <td><?= e($administrador["usuario"]) ?></td>
-                                <td><?= e($administrador["imagen"]) ?></td>
+                                <td><?= e($aplicacion["ID"]) ?></td>
+                                <td><?= e($aplicacion["nombre"]) ?></td>
+                                <td><?= e($aplicacion["zona_productiva"]) ?></td>
+                                <td><?= e($aplicacion["descripcion"]) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

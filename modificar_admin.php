@@ -2,12 +2,12 @@
     require_once "crud.php";
     require_once "bd_admin.php";
     session_start();
-    $aplicaciones=aplicaciones();
+    $administradores=administradores();
     /*
     if (!isset($_SESSION['datos']['autenticado']) ||
         $_SESSION['datos']['autenticado'] !== true) {
 
-        header("Location: ../andi/login.php");
+        header("Location: ../login.php");
         exit();
     }
     */
@@ -33,54 +33,45 @@
             </li>
         </div>
         <p>
-            Se modirficara cual dato, el nombre solo si no hay otro igual
+            Ojo solo se podra modicar el nombre del usuario si no existe otro igual y la imagen
         </p>
     </header>
     <main class="cuerpo">
-        <form method="POST" action="">
+        <form method="POST" action="" enctype="multipart/form-data">
             <div class="formulario">
-                <label for="app">Ingrese el nombre de la aplicacion que desea modificar:</label>
-                <input type="text" name="app" id="app" required>
+                <label for="user">Ingrese un usuario que desea modificar:</label>
+                <input type="text" name="user" id="user" required>
                 <br>
-                <label for="app">Ingrese nuevo nombre:</label>
-                <input type="text" name="app" id="app" required>
+                <label for="user">Ingrese el nuevo usuario:</label>
+                <input type="text" name="user" id="user" required>
                 <br>
-                <label for="des">Nueva descripcion o añadir descripcion:</label>
-                <textarea name="des" id="des"></textarea>
-                <br>
-                <label for="contra">¿Es productiva la aplicacion?</label>
-                <select name="pro" required>
-                    <option value="" selected hidden>Selecciona</option>
-                    <option value="productivo">Si</option>
-                    <option value="no productivo">No</option>
-                </select>
+                <label for="img">Ingrse la nueva imagen:</label>
+                <input type="file" name="img" id="img" accept="image/jpeg, image/png, image/webp, image/jpg, image/gif">
                 <br>
             </div>
             <div class="boton">
-                <button type="submit" name="agregar">agregar</button>
+                <button type="submit" name="registrar">Registrar</button>
             </div>
         </form>
-        <div class="tabla">
-            <h3>Aplicaciones</h3>
-            <?php  if (count($aplicaciones)>0): ?>
+        <div class='tabla'>
+            <h3>Administradores</h3>
+            <?php  if (count($administradores)>0): ?>
                 <table>
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Nombre</th>
-                            <th>zona_productiva</th>
-                            <th>Descripcion</th>
-                            <th>Agregado</th>
+                            <th>Usuario</th>
+                            <th>contraseña</th>
+                            <th>Imagen</th>
                         </tr>
                     </thead>
-
+                
                     <tbody>
-                        <?php foreach ($aplicaciones as $aplicacion): ?>
+                        <?php foreach ($administradores as $administrador): ?>
                             <tr>
-                                <td><?= e($aplicacion["ID"]) ?></td>
-                                <td><?= e($aplicacion["nombre"]) ?></td>
-                                <td><?= e($aplicacion["zona_productiva"]) ?></td>
-                                <td><?= e($aplicacion["descripcion"]) ?></td>
+                                <td><?= e($administrador["ID"]) ?></td>
+                                <td><?= e($administrador["usuario"]) ?></td>
+                                <td><?= e($administrador["imagen"]) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
