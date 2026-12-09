@@ -1,0 +1,90 @@
+<?php
+    require_once "crud.php";
+    require_once "bd_admin.php";
+    session_start();
+    $administradores=administradores();
+    /*
+    if (!isset($_SESSION['datos']['autenticado']) ||
+        $_SESSION['datos']['autenticado'] !== true) {
+
+        header("Location: ../andi/login.php");
+        exit();
+    }
+    */
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registros</title>
+</head>
+<body>
+    <header class="titulo">
+        <h1>Registros de administradores</h1>
+        <div class="menu_crud">
+            <li>
+                <a href="agregar_admin.php">Registrar administradores</a>
+                <a href="eliminar_admin.php">Eliminar administradores</a>
+                <a href="agregar_app.php">Agregar aplicaciones</a>
+                <a href="eliminar_app.php">Eliminar aplicaciones</a>
+                <a href="modificar_admin.php">Modicar administrador</a>
+                <a href="modificar_app.php">Modicar aplicacion</a>
+            </li>
+        </div>
+        <p>
+            Ojo solo se podra modicar el nombre del usuario si no existe otro igual y la imagen
+        </p>
+    </header>
+    <main class="cuerpo">
+        <form method="POST" action="" enctype="multipart/form-data">
+            <div class="formulario">
+                <label for="user">Ingrese un usuario que desea modificar:</label>
+                <input type="text" name="user" id="user" required>
+                <br>
+                <label for="user">Ingrese el nuevo usuario:</label>
+                <input type="text" name="user" id="user" required>
+                <br>
+                <label for="img">Ingrse la nueva imagen:</label>
+                <input type="file" name="img" id="img" accept="image/jpeg, image/png, image/webp, image/jpg, image/gif">
+                <br>
+            </div>
+            <div class="boton">
+                <button type="submit" name="registrar">Registrar</button>
+            </div>
+        </form>
+        <div class='tabla'>
+            <h3>Administradores</h3>
+            <?php  if (count($administradores)>0): ?>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>contraseña</th>
+                            <th>Imagen</th>
+                        </tr>
+                    </thead>
+                
+                    <tbody>
+                        <?php foreach ($administradores as $administrador): ?>
+                            <tr>
+                                <td><?= e($administrador["ID"]) ?></td>
+                                <td><?= e($administrador["usuario"]) ?></td>
+                                <td><?= e($administrador["imagen"]) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else:?>
+                <div class="no">
+                    <label for="">No se encontro ningun registro</label>
+                </div>
+            <?php endif;?>
+        </div>
+    </main>
+    <footer>
+        (menu)
+    </footer>
+</body>
+</html>
