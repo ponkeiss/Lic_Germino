@@ -25,6 +25,7 @@
         </a>
     </footer>
     <?php
+        session_start();
         require_once __DIR__ . '/../Axel/funciones_db.php';
         // para logear gg
         if ( $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login']) ) {
@@ -32,7 +33,10 @@
             $pass = strval($_POST['pass']);
             // validar si usuario y contrasena coinciden con la base de datos
             $val = encontrar_admin($user, $pass);
-            if ( $val ){
+            if ($val !== false && $val['autenticado']){
+                //guardar datos
+                session_regenerate_id(true);
+                $_SESSION['datos']=$val;
                 // enviar a la pagina de admin
                 header("location: /../Lic_Germino/Axel/pagina_admin.php");
                 exit();

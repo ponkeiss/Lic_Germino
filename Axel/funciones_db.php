@@ -1,5 +1,6 @@
 <?php
     include_once 'conexion.php';
+    //Convertir en texto plano
     function e($valor) {
         return htmlspecialchars(
             (string)$valor,
@@ -8,32 +9,52 @@
         );
     }
 
+    //Econtrar el administrador para login
     function encontrar_admin($usuario, $contrasena){
+        //Poder usar la conexión en las funciones
         global $conexion;
-        $sql="SELECT usuario, contrasena FROM administradores
+
+        //Verificamos que todo salga bien, si no mandamos un mensaje de error tecnico
+        try{
+            //Hacemos una consulta para buscarlo
+            $sql="SELECT usuario, contrasena, imagen FROM administradores
             WHERE usuario = ?";
 
-        $consulta=$conexion->prepare($sql);
+            //La preparamos
+            $consulta=$conexion->prepare($sql);
 
-        $consulta->execute([
-            $usuario
-        ]);
+            //Metemos el valor asignado con ?
+            $consulta->execute([
+                $usuario
+            ]);
         
-        $encontrado=$consulta->fetch(PDO::FETCH_ASSOC);
-        $db_contra="";
-        if(isset($encontrado)){
-            $db_contra=$encontrado['contrasena'];
-            if(password_verify($contrasena, $db_contra)){
-                return true;
+            //Guardamos los datos encontrados para despues usarlos
+            $encontrado=$consulta->fetch(PDO::FETCH_ASSOC);
+
+            //iniciamo una variable para guardar la contraseña
+            $db_contra="";
+
+            //Hacemos un if para diferentes casos y si no hay ningun dato da false
+            if(isset($encontrado)){
+                $db_contra=$encontrado['contrasena'];
+
+                //verificamos la contraseña si es correcta almacena los datos del administrador y devuelve un arreglo
+                if(password_verify($contrasena, $db_contra)){
+                    $datos=['user'=>$encontrado['usuario'], 'img'=>$encontrado['imagen'], 'autenticado'=> true];
+                    return $datos;
+                }else{
+                    return false;
+                }
             }else{
                 return false;
             }
-        }else{
+        }catch(PDOException $e){
+            error_log("Erro al encontrar el administrador en encontrar_admin(): ". $e->getMessage());
             return false;
         }
     }
 
-    //Encuesta
+    //Agregar las aplicaciones agregadas a la encuesta y catalogo
     function intregar_app_encuesta(){
         global $conexion;
 

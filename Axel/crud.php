@@ -2,7 +2,7 @@
     include_once 'conexion.php';
 
     //Admin
-    function agregar_admin($user, $contrasena, $imagen='img/gato.jpg'){
+    function agregar_admin($user, $contrasena, $imagen='../img/gato_german.jpg'){
         global $conexion;
 
 

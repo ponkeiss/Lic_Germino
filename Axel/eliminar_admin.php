@@ -1,5 +1,16 @@
 <?php
     require_once "crud.php";
+    require_once "bd_admin.php";
+    session_start();
+    $administradores=administradores();
+    /*
+    if (!isset($_SESSION['datos']['autenticado']) ||
+        $_SESSION['datos']['autenticado'] !== true) {
+
+        header("Location: ../andi/login.php");
+        exit();
+    }
+    */
     if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['eliminar'])){
         $user=strval($_POST['user']);
         eliminar_app($app);
@@ -21,6 +32,8 @@
                 <a href="eliminar_admin.php">Eliminar administradores</a>
                 <a href="agregar_app.php">Agregar aplicaciones</a>
                 <a href="eliminar_app.php">Eliminar aplicaciones</a>
+                <a href="modificar_admin.php">Modicar administrador</a>
+                <a href="modificar_app.php">Modicar aplicacion</a>
             </li>
         </div>
     </header>

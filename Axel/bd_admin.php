@@ -1,9 +1,18 @@
 <?php
-require_once 'funciones_db.php';
-$administradores=administradores();
-$aplicaciones=aplicaciones();
-$encuesta=encuesta();
-$detalles_encuesta=detalle_encuesta();
+    require_once 'funciones_db.php';
+    session_start();
+    /*
+    if (!isset($_SESSION['datos']['autenticado']) ||
+        $_SESSION['datos']['autenticado'] !== true) {
+
+        header("Location: ../andi/login.php");
+        exit();
+    }
+    */
+    $administradores=administradores();
+    $aplicaciones=aplicaciones();
+    $encuesta=encuesta();
+    $detalles_encuesta=detalle_encuesta();
 ?>
 //ver las tablas de base de datos
 <!DOCTYPE html>

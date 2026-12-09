@@ -6,7 +6,7 @@ create table administradores(
 ID 			int		 			primary 	key auto_increment,
 usuario	varchar(45)			not null unique,
 contrasena	varchar(225) 		not null,
-imagen		varchar(225)		null	default 'img/gato_german.jpg'
+imagen		varchar(225)		null	default '../img/gato_german.jpg'
 );
 
 
@@ -33,7 +33,7 @@ horas_no_produc		tinyint			not null
 create table aplicaciones(
 ID					int				primary key auto_increment,
 nombre				varchar(60)		not null unique,
-zona_productiva 	enum('productivo', 'no productivo') not null,
+zona_productiva 	enum('productivo', 'no productivoe') not null,
 descripcion			text			null,
 agregado			tinyint(1) 		not null default 1
 );
@@ -46,4 +46,4 @@ foreign key (encuesta_ID) references encuesta(ID),
 foreign key (aplicaciones_ID) references aplicaciones(ID)
 );
 
-insert administradores(usuario, contrasena, imagen) values('admin123', '$2y$10$KFBg.qetVfJdj2xjqSP3K.V9BIEN9d7JsJIk.eV/wqP7bLSctYP5C', 'img/gato_german.jpg');
+insert administradores(usuario, contrasena, imagen) values('admin123', '$2y$10$KFBg.qetVfJdj2xjqSP3K.V9BIEN9d7JsJIk.eV/wqP7bLSctYP5C', '../img/gato_german.jpg');
