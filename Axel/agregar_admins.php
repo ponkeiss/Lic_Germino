@@ -1,3 +1,13 @@
+<?php
+    require_once "crud.php";
+    if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['agregar'])){
+        $user=strval($_POST['app']);
+        $conta=strval($_POST['pro']);
+        $img=strval($_POST['des']);
+
+        agregar_admin($user, $conta, $img);
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
