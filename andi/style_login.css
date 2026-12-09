@@ -17,19 +17,19 @@ body {
 
 form {
     width: 100%;
-    max-width: 400px;
+    max-width: 500px;
     background: #ffffff;
     padding: 40px;
     border-radius: 18px;
-    border: #272a44 solid 10px;
+    border: #272a44 solid 5px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
     animation: aparecer 0.7s;
 }
 
 h1{
     font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 55px;
-    color: #212936;
+    font-size: 75px;
+    color: #4e658a;
     font-weight: 600;
     text-align: center;
 }
