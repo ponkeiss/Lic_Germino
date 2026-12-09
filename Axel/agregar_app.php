@@ -1,3 +1,13 @@
+<?php
+    require_once "crud.php";
+    if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['agregar'])){
+        $app=strval($_POST['app']);
+        $pro=strval($_POST['pro']);
+        $des=strval($_POST['des']);
+
+        agregar_app($app, $pro, $des);
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,6 +32,9 @@
             <div class="formulario">
                 <label for="app">Ingrese el nombre de la aplicacion:</label>
                 <input type="text" name="app" id="app" required>
+                <br>
+                <label for="des">Agrega un descripcion(opcional):</label>
+                <textarea name="des" id="des"></textarea>
                 <br>
                 <label for="contra">¿Es productiva la aplicacion?</label>
                 <select name="pro" required>

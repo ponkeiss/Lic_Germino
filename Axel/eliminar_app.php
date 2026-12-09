@@ -1,3 +1,10 @@
+<?php
+    require_once "crud.php";
+    if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['eliminar'])){
+        $app=strval($_POST['app']);
+        eliminar_app($app);
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,13 +30,13 @@
         </p>
     </header>
     <main class="cuerpo">
-        <form method="POST" action="" enctype="multipart/form-data">
+        <form method="POST" action="">
             <div class="formulario">
                 <label for="app">Ingrese el nombre de la aplicacion que desea eliminar</label>
                 <input type="text" name="app" id="app" required>
             </div>
             <div class="boton">
-                <button type="submit" name="registrar">Registrar</button>
+                <button type="submit" name="eliminar">Eliminar</button>
             </div>
         </form>
         <div class="tabla">

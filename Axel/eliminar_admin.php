@@ -1,3 +1,10 @@
+<?php
+    require_once "crud.php";
+    if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['eliminar'])){
+        $user=strval($_POST['user']);
+        eliminar_app($app);
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,7 +31,7 @@
                 <input type="text" name="user" id="user" required>
             </div>
             <div class="boton">
-                <button type="submit" name="registrar">Registrar</button>
+                <button type="submit" name="eliminar">Eliminar</button>
             </div>
         </form>
         <div class='tabla'>
