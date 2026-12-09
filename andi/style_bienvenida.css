@@ -1,0 +1,141 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #101c3a, #273c75);
+    padding: 60px;
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h3 {
+    color: rgb(29, 36, 70);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    margin: 35px 0 25px;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 10px rgba(228, 234, 254, 0.529);
+}
+
+form{
+    background: rgba(217, 219, 247, 0.97);
+    width: 100%;
+    padding: 60px;
+    padding-top: 20px;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+button{
+    background: linear-gradient(rgb(72, 78, 132), #223154, #404aa8);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(71,118,230,0.25);
+}
+
+form button[name="login"] {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    margin: 0;
+    cursor: pointer;
+}
+
+form button:hover {
+    transform: translateY(-3px);
+    background: #636ee0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+h2{
+    color: #273c75;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    line-height: 1.4;
+}
+
+p {
+    color: #38383f;
+    font-size: 16px;
+    line-height: 1.9;
+    text-align: justify;
+    margin-bottom: 25px;
+}
+
+img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+img:hover{
+    transform: scale(1.04);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+
+label {
+    display: block;
+    color: #273c75;
+    font-size: 19px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.contenido {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+    h3 {
+        font-size: 8px;
+        margin-top: 25px;
+    }
+    form{
+        padding: 22px;
+    }
+    h2{
+        font-size: 21px;
+    }
+    p {
+        font-size: 14px;
+    }
+    label {
+        font-size: 16px;
+    }
+    button{
+        font-size: 12px;
+        max-width: 40%;
+    }
+    .contenido{
+        flex-direction: column;
+        gap: 15px;
+    }
+    img{
+        max-width: 70%;
+    }
+}
