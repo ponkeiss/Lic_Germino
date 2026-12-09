@@ -1,0 +1,260 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root{
+    --clr: #26364b;
+    --acent: #5d83b4;
+    --menu-width: 700px;
+    --menu-height: 70px;
+    --item-size: 100px;
+    --fondo: #eef1f5;
+    --blanco: #ffffff;
+    --borde: #292d49;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(120deg, #202b3b, #527fae);
+    color: var(--clr);
+    padding: 40px 20px 120px;
+}
+.titulo h1{
+    text-align: center;
+    color: rgb(255, 253, 253);
+}
+.imagen{
+    text-align: center;
+}
+.imagen img{
+    width: 400px;
+    height: auto;
+}
+/* CONTENIDO PRINCIPAL */
+
+main{
+    width: min(1350px, 100%);
+    margin: 40px auto;
+    padding: 32px;
+    background: var(--blanco);
+    border: 10px solid var(--borde);
+    border-radius: 28px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+main h1{
+    margin-bottom: 14px;
+    color: var(--clr);
+}
+
+main p{
+    line-height: 1.7;
+    color: #34465e;
+}
+
+/* BARRA DE NAVEGACIÓN */
+
+.navegacion{
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    width: min(var(--menu-width), calc(100vw - 24px));
+    height: var(--menu-height);
+    background: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.30);
+}
+
+.navegacion ul{
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+}
+
+.navegacion ul li{
+    list-style: none;
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 70px;
+    z-index: 1;
+}
+
+.navegacion ul li a{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    color: var(--clr);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navegacion ul li a .icon{
+    position: relative;
+    display: block;
+    line-height: 75px;
+    font-size: 1.5rem;
+    text-align: center;
+    transition: .5s;
+    color: var(--clr);
+}
+
+.navegacion ul li.active a .icon{
+    transform: translateY(-32px);
+}
+
+.navegacion ul li a .text{
+    position: absolute;
+    color: var(--clr);
+    font-weight: 500;
+    font-size: .70rem;
+    letter-spacing: .02rem;
+    transition: .5s;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.navegacion ul li.active a .text{
+    opacity: 1;
+    transform: translateY(10px);
+}
+
+/* INDICADOR CIRCULAR */
+
+.indicador{
+    position: absolute;
+    top: -50%;
+    left: 7.1428%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 70px;
+    background: var(--acent);
+    border-radius: 50%;
+    transition: .5s;
+    border: 6px solid var(--borde);
+    pointer-events: none;
+}
+
+.indicador::before{
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -20px;
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    border-top-right-radius: 20px;
+    box-shadow: 1px -10px 0 0 var(--borde);
+}
+
+.indicador::after{
+    content: '';
+    position: absolute;
+    right: -22px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    border-top-left-radius: 20px;
+    box-shadow: -1px -10px 0 0 var(--borde);
+}
+
+/* POSICIONES DE LAS 7 OPCIONES */
+
+.navegacion ul li:nth-child(1).active ~ .indicador{
+    left: 7.1428%;
+}
+
+.navegacion ul li:nth-child(2).active ~ .indicador{
+    left: 21.4285%;
+}
+
+.navegacion ul li:nth-child(3).active ~ .indicador{
+    left: 35.7142%;
+}
+
+.navegacion ul li:nth-child(4).active ~ .indicador{
+    left: 50%;
+}
+
+.navegacion ul li:nth-child(5).active ~ .indicador{
+    left: 64.2857%;
+}
+
+.navegacion ul li:nth-child(6).active ~ .indicador{
+    left: 78.5714%;
+}
+
+.navegacion ul li:nth-child(7).active ~ .indicador{
+    left: 92.8571%;
+}
+
+/* ADAPTACIÓN PARA MÓVILES */
+
+@media (max-width: 600px){
+
+    :root{
+        --menu-height: 65px;
+    }
+
+    body{
+        padding: 25px 12px 110px;
+    }
+
+    main{
+        padding: 24px 18px;
+        margin-top: 20px;
+        border-width: 7px;
+    }
+
+    .navegacion{
+        width: calc(100vw - 20px);
+        bottom: 12px;
+        height: 65px;
+    }
+
+    .navegacion ul{
+        width: 100%;
+    }
+
+    .navegacion ul li{
+        height: 65px;
+    }
+
+    .navegacion ul li a .icon{
+        font-size: 1.15rem;
+        line-height: 65px;
+    }
+
+    .navegacion ul li a .text{
+        font-size: .48rem;
+        letter-spacing: 0;
+    }
+
+    .navegacion ul li.active a .icon{
+        transform: translateY(-27px);
+    }
+
+    .indicador{
+        width: 56px;
+        height: 56px;
+        top: -40%;
+    }
+}
