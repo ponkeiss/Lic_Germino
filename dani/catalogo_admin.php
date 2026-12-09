@@ -1,3 +1,7 @@
+<?php
+    require_once '../Axel/funciones_db.php';
+    $apps=intregar_app_encuesta();
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -58,14 +62,15 @@
                 <p><strong>Pregunta 7:</strong> ¿Cuáles son las aplicaciones que más usas?</p>
                 <p>Tipo de respuesta: Opción programada (selección múltiple)</p>
                 <ul>
-                    <li>TikTok</li>
-                    <li>Facebook</li>
-                    <li>Instagram</li>
-                    <li>YouTube</li>
-                    <li>Los Cabos</li>
-                    <li>Mazatlán</li>
-                    <li>Huatulco</li>
-                    <li>Puerto Escondido</li>
+                    <?php  if (count($apps)>0): ?>
+                        <?php foreach ($apps as $app): ?>
+                            <li><?=e($app["nombre"])?></li>
+                        <?php endforeach; ?>
+                    <?php else:?>
+                    <div class="no">
+                            <label for="">No se han añadido apps</label>
+                        </div>
+                    <?php endif;?>
                 </ul>
             </article>
             <article>
