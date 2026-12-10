@@ -26,87 +26,148 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reportes</title>
-    <link rel="stylesheet" href="../css/style_reportes.css">
+    <link rel="stylesheet" href="../Axel/style_pdandmin.css">
 </head>
 <body>
-    <header>
+    <header class="titulo">
         <h1>Reportes del sistema</h1>
+    </header>
+    <main>
         <p>Uso de dispositivos móviles entre estudiantes</p>
         <p>Administrador: <?= e($_SESSION['datos']['user']) ?></p>
-    </header>
-    <!-- INFORMACION DE LOS REPORTES DE ESTADISTICAS DE LA INFORMACION OBTENIDA EN LA ENCUESTA -->
-    <div class="r1">
-        <h2>Reporte de horas de uso por aplicaciones en general</h2>
-        <section class="reporte">
-            <h3>Aplicaciones más utilizadas</h3>
-            <?php if (count($apps) > 0): ?>
-                <table>
-                    <tr>
-                        <th>Aplicación</th>
-                        <th>Estudiantes que la utilizan</th>
-                    </tr>
-                    <?php foreach ($apps as $app): ?>
+        <hr><br>
+        <!-- INFORMACION DE LOS REPORTES DE ESTADISTICAS DE LA INFORMACION OBTENIDA EN LA ENCUESTA -->
+        <div class="r1">
+            <h3>Reporte de horas de uso por aplicaciones en general</h3>
+            <section class="reporte">
+                <br>
+                <h4>- Aplicaciones más utilizadas:</h4>
+                <?php if (count($apps) > 0): ?>
+                    <table>
                         <tr>
-                            <td><?= e($app['nombre']) ?></td>
-                            <td><?= e($app['cantidad']) ?></td>
+                            <th>Aplicación</th>
+                            <th>Estudiantes que la utilizan</th>
                         </tr>
-                    <?php endforeach; ?>
-                </table>
-            <?php endif; ?>
-        </section>
-    </div>
-    <div class="r2">
-        <h2>Reporte de horas en apps productivas</h2>
-        <section class="reporte">
-            <h3>Total de horas:</h3>
-            <p>
-                <?= number_format($pro['total'], 2) ?> horas
-            </p>
-            <h3>Promedio:</h3>
-            <p>
-                <?= number_format($pro['promedio'], 2) ?> horas
-            </p>
-        </section>
-    </div>
-    <div class="r3">
-        <h2>Reporte de horas en apps no productivas</h2> 
-        <section class="reporte">
-            <h3>Total de horas:</h3>
-            <p>
-                <?= number_format($no_pro['total'], 2) ?> horas
-            </p>
-            <h3>Promedio:</h3>
-            <p>
-                <?= number_format($no_pro['promedio'], 2) ?> horas
-            </p>
-        </section>
-    </div>
-    <div class="r4">
-        <h2>Reporte de horas en el móvil por grupo de edades</h2>
-        <section class="reporte">
-            <?php if (count($edades) > 0): ?>
-                <table>
-                    <tr>
-                        <th>Grupo de edad</th>
-                        <th>Total de horas</th>
-                        <th>Estudiantes</th>
-                    </tr>
-                    <?php foreach ($edades as $edad): ?>
+                        <?php foreach ($apps as $app): ?>
+                            <tr>
+                                <td><?= e($app['nombre']) ?></td>
+                                <td><?= e($app['cantidad']) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </table>
+                <?php endif; ?>
+                <br><hr>
+            </section>
+        </div>
+        <div class="r2">
+            <h3>Reporte de horas en apps productivas</h3>
+            <section class="reporte">
+                <br>
+                <h4>- Total de horas:</h4>
+                <p>
+                    <?= number_format($pro['total'], 2) ?> horas
+                </p>
+                <h4>- Promedio:</h4>
+                <p>
+                    <?= number_format($pro['promedio'], 2) ?> horas
+                </p>
+                <br><hr>
+            </section>
+        </div>
+        <div class="r3">
+            <h3>Reporte de horas en apps no productivas</h3> 
+            <section class="reporte">
+                <br>
+                <h4>- Total de horas:</h4>
+                <p>
+                    <?= number_format($no_pro['total'], 2) ?> horas
+                </p>
+                <h4>- Promedio:</h4>
+                <p>
+                    <?= number_format($no_pro['promedio'], 2) ?> horas
+                </p>
+                <br><hr>
+            </section>
+        </div>
+        <div class="r4">
+            <h3>Reporte de horas en el móvil por grupo de edades</h3>
+            <section class="reporte">
+                <br>
+                <?php if (count($edades) > 0): ?>
+                    <table>
                         <tr>
-                            <td>
-                                <?= e($edad['grupo']) ?>
-                            </td>
-                            <td>
-                                <?= e($edad['total']) ?> horas
-                            </td>
-                            <td>
-                                <?= e($edad['estudiantes']) ?>
-                            </td>
+                            <th>Grupo de edad</th>
+                            <th>Total de horas</th>
+                            <th>Estudiantes</th>
                         </tr>
-                    <?php endforeach; ?>
-                </table>
-            <?php endif; ?>
-        </section>
-    </div>
+                        <?php foreach ($edades as $edad): ?>
+                            <tr>
+                                <td>
+                                    <?= e($edad['grupo']) ?>
+                                </td>
+                                <td>
+                                    <?= e($edad['total']) ?> horas
+                                </td>
+                                <td>
+                                    <?= e($edad['estudiantes']) ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </table>
+                <?php endif; ?>
+                <br>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <nav class="navegacion" aria-label="Navegación principal">
+            <ul>
+                <li class="list">
+                    <a href="../Axel/pagina_admin.php" aria-current="page">
+                        <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+                        <span class="text">Inicio</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="../Axel/catalogo_admin.php">
+                        <span class="icon">
+                            <ion-icon name="help-outline"></ion-icon>
+                        </span>
+                        <span class="text">Catalogo</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="../Axel/agregar_admins.php">
+                        <span class="icon">
+                            <ion-icon name="cloud-upload-outline"></ion-icon>
+                        </span>
+                        <span class="text">CRUD</span>
+                    </a>
+                </li>
+                <li class="list active">
+                    <a href="reportes_admin.php">
+                        <span class="icon">
+                            <ion-icon name="camera-outline"></ion-icon>
+                        </span>
+                        <span class="text">Reportes</span>
+                    </a>
+                </li>
+                <li class="list"> 
+                    <a href="ajustes.html">
+                        <span class="icon">
+                            <ion-icon name="settings-outline"></ion-icon>
+                        </span>
+                        <span class="text">Ajustes</span>
+                    </a>
+                </li>
+                <div class="indicador" aria-hidden="true"></div>
+            </ul>
+        </nav>
+        <p>Proyecto final - Quinto semestre</p>
+    </footer>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script src="script.js"></script>
 </body>
 </html>

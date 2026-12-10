@@ -62,11 +62,11 @@
                     </a>
                 </li>
                 <li class="list">
-                    <a href="fotos.html">
+                    <a href="../andi/reportes_admin.php">
                         <span class="icon">
                             <ion-icon name="camera-outline"></ion-icon>
                         </span>
-                        <span class="text">Fotos</span>
+                        <span class="text">Reportes</span>
                     </a>
                 </li>
                 <li class="list"> 
