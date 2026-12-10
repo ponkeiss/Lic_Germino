@@ -17,11 +17,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registros</title>
+    <title>Modificar app</title>
 </head>
 <body>
     <header class="titulo">
-        <h1>Registros de administradores</h1>
+        <h1>Modificar aplicaciones</h1>
         <div class="menu_crud">
             <li>
                 <a href="agregar_admin.php">Registrar administradores</a>
@@ -33,7 +33,7 @@
             </li>
         </div>
         <p>
-            Se modirficara cual dato, el nombre solo si no hay otro igual
+            Se modirficara todo dato, el nombre solo si no hay otro igual
         </p>
     </header>
     <main class="cuerpo">
@@ -42,14 +42,14 @@
                 <label for="app">Ingrese el nombre de la aplicacion que desea modificar:</label>
                 <input type="text" name="app" id="app" required>
                 <br>
-                <label for="app">Ingrese nuevo nombre:</label>
-                <input type="text" name="app" id="app" required>
+                <label for="app2">Ingrese nuevo nombre:</label>
+                <input type="text" name="app2" id="app2" >
                 <br>
                 <label for="des">Nueva descripcion o añadir descripcion:</label>
                 <textarea name="des" id="des"></textarea>
                 <br>
                 <label for="contra">¿Es productiva la aplicacion?</label>
-                <select name="pro" required>
+                <select name="pro">
                     <option value="" selected hidden>Selecciona</option>
                     <option value="productivo">Si</option>
                     <option value="no productivo">No</option>
