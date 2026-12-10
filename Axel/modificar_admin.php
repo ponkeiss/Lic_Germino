@@ -11,6 +11,12 @@
         exit();
     }
     */
+
+    if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])){
+        $user_act=strval($_POST['app']);
+        $nuevo_user=strval($_POST['app2']);
+        $ex=modificar_admin($user_act, $nuevo_user);
+    }
 ?>
 <!DOCTYPE html>
 <html lang="en">

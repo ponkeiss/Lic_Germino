@@ -11,6 +11,13 @@
         exit();
     }
     */
+    if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])){
+        $nombre_act=strval($_POST['app']);
+        $nuevo_nombre=strval($_POST['app2']);
+        $des=strval($_POST['des']);
+        $zon=strval($_POST['pro']);
+        $ex=modificar_app($nombre_act, $nuevo_nombre, $des, $zon);
+    }
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -57,8 +64,17 @@
                 <br>
             </div>
             <div class="boton">
-                <button type="submit" name="agregar">agregar</button>
+                <button type="submit" name="modificar">Modicar</button>
             </div>
+            <?php
+                if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])){
+                    if($ex==true){
+                        echo "Se modifico corretamente";
+                    }else{
+                        echo "No se pudo modificar :c"
+                    }
+                }
+            ?>
         </form>
         <div class="tabla">
             <h3>Aplicaciones</h3>

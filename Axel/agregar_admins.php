@@ -9,12 +9,11 @@
         exit();
     }
     */
-    if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['agregar'])){
-        $user=strval($_POST['app']);
-        $conta=strval($_POST['pro']);
-        $img=strval($_POST['des']);
+    if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['registrar'])){
+        $user=strval($_POST['user']);
+        $conta=strval($_POST['contra']);
 
-        agregar_admin($user, $conta, $img);
+        agregar_admin($user, $conta);
     }
 ?>
 <!DOCTYPE html>

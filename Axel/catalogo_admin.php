@@ -62,7 +62,7 @@
                 <p><strong>Pregunta 7:</strong> ¿Cuáles son las aplicaciones que más usas?</p>
                 <p>Tipo de respuesta: Opción programada (selección múltiple)</p>
                 <ul>
-                    <?php  if (count($apps)>0): ?>
+                    <?php  if ($apps!=fasel or count($apps)>0): ?>
                         <?php foreach ($apps as $app): ?>
                             <li><?=e($app["nombre"])?></li>
                         <?php endforeach; ?>
