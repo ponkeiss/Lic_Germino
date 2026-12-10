@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="style_login.css">
 </head>
 <body>
     <!-- PAGINA DE LOGIN PARA USUARIOS ADMINISTRADORES -->
+    <h1>LOGIN</h1>
+    <br>
     <form method="POST" action="">
-        <h1>LOGIN</h1>
-        <br>
         <label for="user">Usuario:</label>
         <input type="string" step="any" name="user" id="user" required>
         <br>

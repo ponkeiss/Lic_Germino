@@ -7,6 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Encuesta</title>
+    <link rel="stylesheet" href="../andi/style_encuesta.css">
 </head>
 <body>
     <header>
@@ -62,7 +63,7 @@
                         </select>
                     <?php else:?>
                         <div class="no">
-                            <label for="">No se an añadido apps</label>
+                            <label for="">No se han añadido apps</label>
                         </div>
                     <?php endif;?>
                     <br><br>

@@ -7,7 +7,7 @@
 body {
     font-family: 'Times New Roman', Times, serif;
     min-height: 100vh;
-    background: linear-gradient(135deg, #212936, #2d4969, #5989bd);
+    background: linear-gradient(135deg, #566792, #8a98be);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -17,19 +17,19 @@ body {
 
 form {
     width: 100%;
-    max-width: 400px;
+    max-width: 500px;
     background: #ffffff;
     padding: 40px;
     border-radius: 18px;
-    border: #272a44 solid 10px;
+    border: #272a44 solid 5px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
     animation: aparecer 0.7s;
 }
 
 h1{
     font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 55px;
-    color: #212936;
+    font-size: 75px;
+    color: #b8c3d5;
     font-weight: 600;
     text-align: center;
 }
@@ -55,7 +55,7 @@ input {
 button {
     width: 100%;
     padding: 14px;
-    background: #193d62;
+    background: linear-gradient(rgb(72, 78, 132), #223154, #404aa8);
     color: white;
     font-size: 16px;
     font-weight: bold;
@@ -71,7 +71,7 @@ button:hover {
 }
 
 .btn_reg button{
-    background: #5c7ca8;
+    background: linear-gradient(rgb(72, 78, 132), #223154, #404aa8);
     position: fixed;
     bottom: 20px;
     left: 20px;

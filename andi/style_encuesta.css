@@ -1,0 +1,146 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #566792, #8a98be);
+    padding: 30px;
+}
+
+header {
+    text-align: center;
+    margin: 30px 0;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    color: #ced5f8;
+    font-size: 42px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+main > section {
+    background: rgba(217, 219, 247, 0.97);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+h2 {
+    color: #273c75;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+form section {
+    background: #eef0ff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 18px;
+    border-left: 6px solid #404aa8;
+}
+
+h3 {
+    color: #273c75;
+    font-size: 22px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #c4c9ee;
+    padding-bottom: 10px;
+}
+
+label {
+    display: inline-block;
+    color: #273c75;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input[type="number"],select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 2px solid #c4c9ee;
+    border-radius: 10px;
+    background: white;
+    font-size: 15px;
+}
+
+input[type="radio"] {
+    accent-color: #404aa8;
+    margin: 10px 5px;
+    cursor: pointer;
+}
+
+select[multiple] {
+    height: 130px;
+}
+
+.no {
+    background: #dfe3ff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+button {
+    display: block;
+    margin: 30px auto 0;
+    padding: 15px 35px;
+    background: linear-gradient(rgb(72, 78, 132), #223154, #404aa8);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(71,118,230,0.25);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: #636ee0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #ced5f8;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    main > section {
+        padding: 20px;
+    }
+    h2 {
+        font-size: 23px;
+    }
+    h3 {
+        font-size: 19px;
+    }
+    form section {
+        padding: 18px;
+    }
+    label {
+        font-size: 14px;
+    }
+    button {
+        width: 100%;
+    }
+}

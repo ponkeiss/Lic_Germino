@@ -1,14 +1,18 @@
+<?php
+    require_once '../Axel/funciones_db.php';
+    $apps=intregar_app_encuesta();
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo de preguntas</title>
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="style_pdandmin.css">
 </head>
 <body>
-    <header>
-        <h1>Catálogo de preguntas</h1>
+   <header class="titulo">
+        <h1>Catalogo de preguntas</h1>
     </header>
     <main>
         <section>
@@ -58,14 +62,15 @@
                 <p><strong>Pregunta 7:</strong> ¿Cuáles son las aplicaciones que más usas?</p>
                 <p>Tipo de respuesta: Opción programada (selección múltiple)</p>
                 <ul>
-                    <li>TikTok</li>
-                    <li>Facebook</li>
-                    <li>Instagram</li>
-                    <li>YouTube</li>
-                    <li>Los Cabos</li>
-                    <li>Mazatlán</li>
-                    <li>Huatulco</li>
-                    <li>Puerto Escondido</li>
+                    <?php  if (count($apps)>0): ?>
+                        <?php foreach ($apps as $app): ?>
+                            <li><?=e($app["nombre"])?></li>
+                        <?php endforeach; ?>
+                    <?php else:?>
+                    <div class="no">
+                            <label for="">No se han añadido apps</label>
+                        </div>
+                    <?php endif;?>
                 </ul>
             </article>
             <article>
@@ -141,7 +146,54 @@
         </section>
     </main>
     <footer>
+        <nav class="navegacion" aria-label="Navegación principal">
+            <ul>
+                <li class="list">
+                    <a href="pagina_admin.php" aria-current="page">
+                        <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+                        <span class="text">Inicio</span>
+                    </a>
+                </li>
+                <li class="list active">
+                    <a href="catalogo_admin.php">
+                        <span class="icon">
+                            <ion-icon name="help-outline"></ion-icon>
+                        </span>
+                        <span class="text">Catalogo</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="agregar_admins.php">
+                        <span class="icon">
+                            <ion-icon name="cloud-upload-outline"></ion-icon>
+                        </span>
+                        <span class="text">CRUD</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="fotos.html">
+                        <span class="icon">
+                            <ion-icon name="camera-outline"></ion-icon>
+                        </span>
+                        <span class="text">Fotos</span>
+                    </a>
+                </li>
+                <li class="list"> 
+                    <a href="ajustes.html">
+                        <span class="icon">
+                            <ion-icon name="settings-outline"></ion-icon>
+                        </span>
+                        <span class="text">Ajustes</span>
+                    </a>
+                </li>
+                <div class="indicador" aria-hidden="true"></div>
+            </ul>
+        </nav>
         <p>Proyecto final - Quinto semestre</p>
     </footer>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script src="script.js"></script>
 </body>
 </html>
