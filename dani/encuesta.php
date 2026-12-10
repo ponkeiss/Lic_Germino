@@ -145,5 +145,28 @@
     <footer>
         <p>Proyecto final - Quinto semestre</p>
     </footer>
+    <?php
+    if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['enviar'])) {
+        $edad = intval($_POST['edad']);
+        $sexo = strval($_POST['sexo']);
+        $grado_esc = strval($_POST['gra']);
+        $horas_g = intval($_POST['horas_pantalla']);
+        $can_app_pro = intval($_POST['apps_pro']);
+        $can_app_no_pro = intval($_POST['apps_nopro']);
+        $edad_pri_tel = intval($_POST['edcel']);
+        $afecta_escuela = strval($_POST['ren']);
+        $sin_telef = strval($_POST['sen']);
+        $uso_telef = strval($_POST['uso']);
+        $moderacion = strval($_POST['mod']);
+        $uso_dormir = strval($_POST['uso_dor']);
+        $afecta_dormir = strval($_POST['sue']);
+        $hr_produc = intval($_POST['horas_pro']);
+        $hr_no_produc = intval($_POST['horas_nopro']);
+        $apps = $_POST['apps'] ?? [];
+        anadir_encuesta($edad, $sexo, $grado_esc, $horas_g, $can_app_pro, $can_app_no_pro, $apps, $edad_pri_tel, $afecta_escuela, $sin_telef, $uso_telef, $moderacion, $uso_dormir, $afecta_dormir, $hr_produc, $hr_no_produc
+        );
+        echo "Encuesta registrada correctamente";
+    }
+    ?>
 </body>
 </html>
