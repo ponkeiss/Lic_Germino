@@ -55,7 +55,7 @@
                     <br><br>
                     <label>¿Cuáles son las aplicaciones que mas usas?</label>
                     <br>
-                    <?php  if (count($apps)>0): ?>
+                    <?php  if (count($apps)>0 or $apps!=false): ?>
                         <select id="apps" name="apps[]" multiple>
                             <?php foreach ($apps as $app): ?>
                                <option value=<?=e($app["nombre"])?>><?=e($app["nombre"])?></option> 
