@@ -171,10 +171,12 @@
         <p>Proyecto final - Quinto semestre</p>
     </footer>
     <?php
-        if ($resultado === true) {
-            echo "Encuesta registrada correctamente.";
-        }elseif ($resultado === false) {
-            echo "No se pudo registrar la encuesta.";
+        if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['enviar'])) {
+            if ($resultado === true) {
+                echo "Encuesta registrada correctamente.";
+            }elseif ($resultado === false) {
+                echo "No se pudo registrar la encuesta.";
+            }
         }
     ?>
 </body>
