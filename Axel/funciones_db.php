@@ -48,6 +48,8 @@
             }else{
                 return false;
             }
+        
+            //Mensaje si algo sale mal, saber donde
         }catch(PDOException $e){
             error_log("Erro al encontrar el administrador en encontrar_admin(): ". $e->getMessage());
             return false;
@@ -56,131 +58,189 @@
 
     //Agregar las aplicaciones agregadas a la encuesta y catalogo
     function intregar_app_encuesta(){
+        //Para poder user la conexión en las funcion
         global $conexion;
 
-        $sql="SELECT nombre FROM aplicaciones
-        WHERE agregado=1";
+        //Verificamos que todo salga bien, si no mandamos un mensaje de error tecnico
+        try{
+            //creamos una consulta para guardar laa aplicaciones que solo esten activas
+            $sql="SELECT nombre FROM aplicaciones
+            WHERE agregado=1";
 
-        $consulta=$conexion->query($sql);
+            //La ejecuamos, no se necetia prepare ya que no se mete ningun dato
+            $consulta=$conexion->query($sql);
 
-        $apps=$consulta->fetchAll(PDO::FETCH_ASSOC);
+            //Lo guardamos en una variable para despues regresarla
+            $apps=$consulta->fetchAll(PDO::FETCH_ASSOC);
 
-        return $apps;
+            return $apps;
+
+            //Mensaje si algo sale mal, saber donde ocurrio
+        }catch(PDOException $e){
+            error_log("Error al obtener las apps en intregar_app_encuesta(): ". $e->getMessage());
+            return false;
+        }
     }
     
+    //funcion para añadir los datos de la encuesta
     function anadir_encuesta($edad, $sexo, $grado_esc, $horas_g, $can_app_pro, $can_app_no_pro, $apps_usadas, $edad_pri_tel, 
     $afecta_escuela, $sin_telef, $uso_telef, $moderacion, $uso_dormir, $afecta_dormir, $hr_produc, $hr_no_produc){
         global $conexion;
 
-        $sql="INSERT encuesta(edad, sexo, grado_escolar, horas_general, cant_app_pro, 
-            cant_app_no_pro, edad_pri_tel, afecta_escuela, sin_telefono, uso_telefono, 
-            moderacion, uso_dormir, afecta_dormir, horas_produc, horas_no_produc)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        try{
+            //realizamos un insert para guardar losd atos de la encuesta
+            $sql="INSERT INTO encuesta(edad, sexo, grado_escolar, horas_general, cant_app_pro, 
+                cant_app_no_pro, edad_pri_tel, afecta_escuela, sin_telefono, uso_telefono, 
+                moderacion, uso_dormir, afecta_dormir, horas_produc, horas_no_produc)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         
-        $consulta=$conexion->prepare($sql);
+            $consulta=$conexion->prepare($sql);
 
-        $consulta->execute([
-            $edad, 
-            $sexo, 
-            $grado_esc, 
-            $horas_g, 
-            $can_app_pro, 
-            $can_app_no_pro, 
-            $edad_pri_tel, 
-            $afecta_escuela, 
-            $sin_telef, 
-            $uso_telef, 
-            $moderacion, 
-            $uso_dormir, 
-            $afecta_dormir, 
-            $hr_produc, 
-            $hr_no_produc
-        ]);
-
-        //Encontrar la ultima encuesta realizada
-        $sql2="SELECT id FROM encuesta
-        ORDER BY id DESC
-        LIMIT 1";
-
-        $consulta2=$conexion->query($sql2);
-
-        $id_encuesta=$consulta2->fetch(PDO::FETCH_ASSOC);
-
-        //Encontrar los id de las aplicaciones
-        $sql3="SELECT id FROM aplicaciones
-        WHERE nombre = ?";
-        $id_apps=[];
-        $i=0;
-        $consulta3=$conexion->prepare($sql3);
-        foreach($apps_usadas as $app_usada){
-            $consulta3->execute([
-                $app_usada
-            ]);
-            $id_apps[$i]=$consulta3->fetchAll(PDO::FETCH_ASSOC);
-            $i++;   
-        }
-
-        //insertar las aplicaciones con las encuesta con la que iba
-        $sql="INSERT detalle_encuesta(encuesta_ID, aplicaciones_ID) VALUES
-        (?,?)";
-
-        $consulta=$conexion->prepare($sql);
-
-        foreach($id_apps as $id_app){
+            //metemos los datos y que se inserten
             $consulta->execute([
-                $id_encuesta,
-                $id_app
+                $edad, 
+                $sexo, 
+                $grado_esc, 
+                $horas_g, 
+                $can_app_pro, 
+                $can_app_no_pro, 
+                $edad_pri_tel, 
+                $afecta_escuela, 
+                $sin_telef, 
+                $uso_telef, 
+                $moderacion, 
+                $uso_dormir, 
+                $afecta_dormir, 
+                $hr_produc, 
+                $hr_no_produc
             ]);
+
+            //Obtenemos el id de la encuesta insertada
+            $id_encuesta= $conexion->lastInsertId();
+
+            //Encontrar los id de las aplicaciones
+            $sql2="SELECT id FROM aplicaciones
+            WHERE nombre = ?";
+
+            //definimos una variables
+            $id_apps=[];
+            $i=0;
+            $consulta2=$conexion->prepare($sql2);
+
+            //hacemos un foreach para que se aguarde las veces que hay aplicaciones
+            foreach($apps_usadas as $app_usada){
+                $consulta2->execute([
+                    $app_usada
+                ]);
+                $id_apps[$i]=$consulta2->fetch(PDO::FETCH_ASSOC);
+                $i++;   
+            }
+
+            //insertar las aplicaciones con las encuesta con la que iba
+            $sql="INSERT detalle_encuesta(encuesta_ID, aplicaciones_ID) VALUES
+            (?,?)";
+
+            $consulta3=$conexion->prepare($sql);
+
+            //realizamos una cantidad de inserte segun las aplicaciones escogidas 
+            foreach($id_apps as $id_app){
+                $consulta3->execute([
+                    $id_encuesta['id'],
+                    $id_app
+                ]);
+            }
+            return true;
+        }catch(PDOException $e){
+            error_log("Error al insertar los datos de la encuesta en anadir_encuesta(): ". $e->getMessage());
+            return false;
         }
     }
 
     //mostrar tablas
+
+    //Obtener todos los datos de la tabla encuesta
     function encuesta(){
         global $conexion;
 
-        $sql="SELECT * FROM encuesta";
+        //Verificamos que todo salga bien
+        try{
 
-        $consulta=$conexion->query($sql);
+            //Hacemos la consulta y se realiza, despues la guadarmos
+            $sql="SELECT * FROM encuesta";
 
-        $encuesta=$consulta->fetchAll(PDO::FETCH_ASSOC);
+            $consulta=$conexion->query($sql);
 
-        return $encuesta;
+            $encuesta=$consulta->fetchAll(PDO::FETCH_ASSOC);
+
+            return $encuesta;
+
+        }catch(PDOException $e){
+            //damos el error
+            error_log("Error al obtener los datos de la tabla encuesta en encuesta(): ". $e->getMessage());
+            return false;
+        }
     }
+
+    //Obtener todos los datos de la tabla aplicaciones
     function aplicaciones(){
         global $conexion;
 
-        $sql="SELECT * FROM aplicaciones";
+        //Verificamos que todo salga bien
+        try{
+            //hacemos la consulta, la realizamos y guadarmos los datos
+            $sql="SELECT * FROM aplicaciones";
 
-        $consulta=$conexion->query($sql);
+            $consulta=$conexion->query($sql);
 
-        $aplicaciones=$consulta->fetchAll(PDO::FETCH_ASSOC);
+            $aplicaciones=$consulta->fetchAll(PDO::FETCH_ASSOC);
 
-        return $aplicaciones;
+            return $aplicaciones;
+        }catch(PDOException $e){
+            //damos el error
+            error_log("Error al obtener los datos de la tabla aplicacion en aplicaciones(): ". $e->getMessage());
+            return false;
+        }
     }
+
+    //Obtener todos los datos de la tabla administradores
     function administradores(){
         global $conexion;
 
-        $sql="SELECT * FROM administradores";
+        //Verificamos que todo salga bien
+        try{
+            //Realizamos la consulta la ejecutamos y guardamos los datos
+            $sql="SELECT * FROM administradores";
 
-        $consulta=$conexion->query($sql);
+            $consulta=$conexion->query($sql);
 
-        $administradores=$consulta->fetchAll(PDO::FETCH_ASSOC);
+            $administradores=$consulta->fetchAll(PDO::FETCH_ASSOC);
 
-        return $administradores;
+            return $administradores;
+        }catch(PDOException $e){
+            //damos el error
+            error_log("Error al obtener los datos de la tabla administrador en administradores(): ". $e->getMessage());
+            return false;
+        }
     }
+
+    //Obtener todos los datos de la tabla de detalle_encuesta
     function detalle_encuesta(){
         global $conexion;
 
-        $sql="SELECT * FROM detalle_encuesta";
+        //verificamos que todo salga bien
+        try{
+            //Hacemos la consulta, la ejecutamos y guardamos los datos obtenidos
+            $sql="SELECT * FROM detalle_encuesta";
 
-        $consulta=$conexion->query($sql);
+            $consulta=$conexion->query($sql);
 
-        $detalle_encuesta=$consulta->fetchAll(PDO::FETCH_ASSOC);
+            $detalle_encuesta=$consulta->fetchAll(PDO::FETCH_ASSOC);
 
-        return $detalle_encuesta;
-        $consulta->execute([
-            $encuesta_ID,
-            $aplicaciones_ID
-        ]);
+            return $detalle_encuesta;
+        }catch(PDOException $e){
+            //damos el error
+            error_log("Error al obtener los datos de la tabla detalle_encuesta en detalle_encuesta(): ". $e->getMessage());
+            return false;
+        }
     }
 ?>

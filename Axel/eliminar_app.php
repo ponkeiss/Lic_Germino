@@ -32,6 +32,8 @@
                 <a href="eliminar_admin.php">Eliminar administradores</a>
                 <a href="agregar_app.php">Agregar aplicaciones</a>
                 <a href="eliminar_app.php">Eliminar aplicaciones</a>
+                <a href="modificar_admin.php">Modicar administrador</a>
+                <a href="modificar_app.php">Modicar aplicacion</a>
             </li>
         </div>
         <br>
