@@ -152,12 +152,12 @@
                         <span class="text">Reportes</span>
                     </a>
                 </li>
-                <li class="list"> 
-                    <a href="ajustes.html">
+                <li class="list logout"> 
+                    <a href="../dani/cerrar.php">
                         <span class="icon">
-                            <ion-icon name="settings-outline"></ion-icon>
+                            <ion-icon name="log-out-outline"></ion-icon>
                         </span>
-                        <span class="text">Ajustes</span>
+                        <span class="text">Cerrar sesion</span>
                     </a>
                 </li>
                 <div class="indicador" aria-hidden="true"></div>
