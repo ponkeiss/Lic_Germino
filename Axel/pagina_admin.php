@@ -18,7 +18,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="estilo_admin.css">
+    <link rel="stylesheet" href="style_pdandmin.css">
     <title>Bienvenido</title>
 </head>
 <body>
@@ -40,15 +40,15 @@
         <nav class="navegacion" aria-label="Navegación principal">
             <ul>
                 <li class="list active">
-                    <a href="index.html" aria-current="page">
+                    <a href="pagina_admin.php" aria-current="page">
                         <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
                         <span class="text">Inicio</span>
                     </a>
                 </li>
                 <li class="list">
-                    <a href="perfil.html">
+                    <a href="catalogo_admin.php">
                         <span class="icon">
-                            <ion-icon name="person-outline"></ion-icon>
+                            <ion-icon name="help-outline"></ion-icon>
                         </span>
                         <span class="text">Perfil</span>
                     </a>
@@ -71,22 +71,6 @@
                 </li>
                 <li class="list"> 
                     <a href="ajustes.html">
-                        <span class="icon">
-                            <ion-icon name="settings-outline"></ion-icon>
-                        </span>
-                        <span class="text">Ajustes</span>
-                    </a>
-                </li>
-                 <li class="list">
-                    <a href="fos.html">
-                        <span class="icon">
-                            <ion-icon name="camera-outline"></ion-icon>
-                        </span>
-                        <span class="text">Fotos</span>
-                    </a>
-                </li>
-                <li class="list"> 
-                    <a href="aju.html">
                         <span class="icon">
                             <ion-icon name="settings-outline"></ion-icon>
                         </span>
