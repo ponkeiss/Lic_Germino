@@ -4,9 +4,9 @@
 :root{
     --clr: #26364b;
     --acent: #5d83b4;
-    --menu-width: 700px;
+    --menu-width: 500px;
     --menu-height: 70px;
-    --item-size: 100px;
+    --item-size: 70px;
     --fondo: #eef1f5;
     --blanco: #ffffff;
     --borde: #292d49;
@@ -25,17 +25,23 @@ body{
     color: var(--clr);
     padding: 40px 20px 120px;
 }
+
 .titulo h1{
     text-align: center;
     color: rgb(255, 253, 253);
 }
+
 .imagen{
     text-align: center;
 }
+
 .imagen img{
     width: 400px;
+    max-width: 100%;
     height: auto;
+    border-radius: 18px;
 }
+
 /* CONTENIDO PRINCIPAL */
 
 main{
@@ -136,12 +142,10 @@ main p{
     transform: translateY(10px);
 }
 
-/* INDICADOR CIRCULAR */
-
 .indicador{
     position: absolute;
     top: -50%;
-    left: 7.1428%;
+    left: 10%;
     transform: translateX(-50%);
     width: 70px;
     height: 70px;
@@ -176,34 +180,26 @@ main p{
     box-shadow: -1px -10px 0 0 var(--borde);
 }
 
-/* POSICIONES DE LAS 7 OPCIONES */
+/* POSICIONES DE LAS 5 OPCIONES */
 
 .navegacion ul li:nth-child(1).active ~ .indicador{
-    left: 7.1428%;
+    left: 10%;
 }
 
 .navegacion ul li:nth-child(2).active ~ .indicador{
-    left: 21.4285%;
+    left: 30%;
 }
 
 .navegacion ul li:nth-child(3).active ~ .indicador{
-    left: 35.7142%;
-}
-
-.navegacion ul li:nth-child(4).active ~ .indicador{
     left: 50%;
 }
 
+.navegacion ul li:nth-child(4).active ~ .indicador{
+    left: 70%;
+}
+
 .navegacion ul li:nth-child(5).active ~ .indicador{
-    left: 64.2857%;
-}
-
-.navegacion ul li:nth-child(6).active ~ .indicador{
-    left: 78.5714%;
-}
-
-.navegacion ul li:nth-child(7).active ~ .indicador{
-    left: 92.8571%;
+    left: 90%;
 }
 
 /* ADAPTACIÓN PARA MÓVILES */

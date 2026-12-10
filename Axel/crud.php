@@ -27,7 +27,7 @@
 
         $consulta->execute([
             $nombre
-        ])
+        ]);
     }
 
     //aplicaciones
