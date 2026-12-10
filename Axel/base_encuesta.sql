@@ -50,3 +50,4 @@ insert administradores(usuario, contrasena, imagen) values('admin123', '$2y$10$K
 insert into aplicaciones(nombre, zona_productiva, descripcion) values('Instragram','no productivo','Una app de redes sociales');
 insert into aplicaciones(nombre, zona_productiva, descripcion) values('Duolingo','productivo','Una app para aprender idiomas');
 insert into aplicaciones(nombre, zona_productiva, descripcion) values('Epic game','no productivo','Una app para descargar juegos');
+select*from detalle_encuesta;
