@@ -20,7 +20,7 @@
 
 body{
     min-height: 100vh;
-    background: linear-gradient(120deg, #202b3b, #527fae);
+    background: linear-gradient(135deg, #566792, #8a98be);
     color: var(--clr);
     padding: 40px 20px 120px;
 }
