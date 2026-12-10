@@ -7,6 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Encuesta</title>
+    <link rel="stylesheet" href="../andi/style_encuesta.css">
 </head>
 <body>
     <header>
