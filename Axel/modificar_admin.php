@@ -17,11 +17,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registros</title>
+    <title>Modificar admin</title>
 </head>
 <body>
     <header class="titulo">
-        <h1>Registros de administradores</h1>
+        <h1>Modicar datos de admin</h1>
         <div class="menu_crud">
             <li>
                 <a href="agregar_admin.php">Registrar administradores</a>
@@ -42,15 +42,15 @@
                 <label for="user">Ingrese un usuario que desea modificar:</label>
                 <input type="text" name="user" id="user" required>
                 <br>
-                <label for="user">Ingrese el nuevo usuario:</label>
-                <input type="text" name="user" id="user" required>
+                <label for="user2">Ingrese el nuevo usuario:</label>
+                <input type="text" name="user2" id="user2">
                 <br>
                 <label for="img">Ingrse la nueva imagen:</label>
                 <input type="file" name="img" id="img" accept="image/jpeg, image/png, image/webp, image/jpg, image/gif">
                 <br>
             </div>
             <div class="boton">
-                <button type="submit" name="registrar">Registrar</button>
+                <button type="submit" name="modificar">Modificar</button>
             </div>
         </form>
         <div class='tabla'>
