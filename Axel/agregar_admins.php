@@ -22,31 +22,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registros</title>
+    <link rel="stylesheet" href="style_pdandmin.css">
+    <title>Crud</title>
 </head>
 <body>
     <header class="titulo">
-        <h1>Registros de administradores</h1>
-        <div class="menu_crud">
+        <h1>CRUD</h1>
+        <nav class="menu_crud">
             <li>
                 <a href="agregar_admin.php">Registrar administradores</a>
                 <a href="eliminar_admin.php">Eliminar administradores</a>
+                <a href="modificar_admin.php">Modicar administrador</a>
                 <a href="agregar_app.php">Agregar aplicaciones</a>
                 <a href="eliminar_app.php">Eliminar aplicaciones</a>
-                <a href="modificar_admin.php">Modicar administrador</a>
                 <a href="modificar_app.php">Modicar aplicacion</a>
             </li>
-        </div>
+</nav>
     </header>
     <main class="cuerpo">
         <form method="POST" action="" enctype="multipart/form-data">
             <div class="formulario">
                 <label for="user">Ingrese un usuario:</label>
                 <input type="text" name="user" id="user" required>
-                <br>
+                <br><br>
                 <label for="contra">Ingrese la contraseña:</label>
                 <input type="text" name="contra" id="contra" required>
-                <br>
+                <br><br>
                 <label for="img">Ingrse una imagen(opcional):</label>
                 <input type="file" name="img" id="img" accept="image/jpeg, image/png, image/webp, image/jpg, image/gif">
                 <br>
@@ -57,7 +58,54 @@
         </form>
     </main>
     <footer>
-        (menu)
+        <nav class="navegacion" aria-label="Navegación principal">
+            <ul>
+                <li class="list">
+                    <a href="pagina_admin.php" aria-current="page">
+                        <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+                        <span class="text">Inicio</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="catalogo_admin.php">
+                        <span class="icon">
+                            <ion-icon name="help-outline"></ion-icon>
+                        </span>
+                        <span class="text">Catalogo</span>
+                    </a>
+                </li>
+                <li class="list active">
+                    <a href="agregar_admins.php">
+                        <span class="icon">
+                            <ion-icon name="cloud-upload-outline"></ion-icon>
+                        </span>
+                        <span class="text">CRUD</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="fotos.html">
+                        <span class="icon">
+                            <ion-icon name="camera-outline"></ion-icon>
+                        </span>
+                        <span class="text">Fotos</span>
+                    </a>
+                </li>
+                <li class="list"> 
+                    <a href="ajustes.html">
+                        <span class="icon">
+                            <ion-icon name="settings-outline"></ion-icon>
+                        </span>
+                        <span class="text">Ajustes</span>
+                    </a>
+                </li>
+                <div class="indicador" aria-hidden="true"></div>
+            </ul>
+        </nav>
+        <p>Proyecto final - Quinto semestre</p>
     </footer>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script src="script.js"></script>
 </body>
 </html>

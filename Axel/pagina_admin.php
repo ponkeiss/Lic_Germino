@@ -50,15 +50,15 @@
                         <span class="icon">
                             <ion-icon name="help-outline"></ion-icon>
                         </span>
-                        <span class="text">Perfil</span>
+                        <span class="text">Catalogo de preguntas</span>
                     </a>
                 </li>
                 <li class="list">
-                    <a href="mensaje.html">
+                    <a href="agregar_admins.php">
                         <span class="icon">
-                            <ion-icon name="chatbubble-outline"></ion-icon>
+                            <ion-icon name="cloud-upload-outline"></ion-icon>
                         </span>
-                        <span class="text">Mensaje</span>
+                        <span class="text">CRUD</span>
                     </a>
                 </li>
                 <li class="list">
@@ -80,6 +80,7 @@
                 <div class="indicador" aria-hidden="true"></div>
             </ul>
         </nav>
+        <p>Proyecto final - Quinto semestre</p>
     </footer>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
