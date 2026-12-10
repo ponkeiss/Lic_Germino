@@ -1,6 +1,31 @@
 <?php
     require_once '../Axel/funciones_db.php';
-    $apps=intregar_app_encuesta();
+    $appss=aplicaciones();
+    if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['enviar'])) {
+        $edad = intval($_POST['edad']);
+        $sexo = "";
+        if (isset($_POST['sexo1'])) {
+            $sexo = strval($_POST['sexo1']);
+        }elseif(isset($_POST['sexo2'])){
+            $sexo = strval($_POST['sexo2']);
+        }
+        $grado_esc = strval($_POST['gra']);
+        $horas_g = intval($_POST['horas_pantalla']);
+        $can_app_pro = intval($_POST['apps_pro']);
+        $can_app_no_pro = intval($_POST['apps_nopro']);
+        $edad_pri_tel = intval($_POST['edcel']);
+        $afecta_escuela = strval($_POST['ren']);
+        $sin_telef = strval($_POST['sen']);
+        $uso_telef = strval($_POST['uso']);
+        $moderacion = strval($_POST['mod']);
+        $uso_dormir = strval($_POST['uso_dor']);
+        $afecta_dormir = strval($_POST['sue']);
+        $hr_produc = intval($_POST['horas_pro']);
+        $hr_no_produc = intval($_POST['horas_nopro']);
+        $apps = $_POST['apps'] ?? [];
+        $resultado=anadir_encuesta($edad, $sexo, $grado_esc, $horas_g, $can_app_pro, $can_app_no_pro, $apps, $edad_pri_tel, $afecta_escuela, $sin_telef, $uso_telef, $moderacion, $uso_dormir, $afecta_dormir, $hr_produc, $hr_no_produc
+        );
+    }
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -24,9 +49,9 @@
                     <br><br>
                     <label>¿Cuál es tu sexo?</label>
                     <br>
-                    <input type="radio" name="sexo" value="femenino">
+                    <input type="radio" name="sexo1" value="femenino">
                     <label>Femenino</label>
-                    <input type="radio" name="sexo" value="masculino">
+                    <input type="radio" name="sexo1" value="masculino">
                     <label>Masculino</label>
                     <br><br>
                     <label>¿Cuál es tu grado academico actual?</label>
@@ -55,10 +80,10 @@
                     <br><br>
                     <label>¿Cuáles son las aplicaciones que mas usas?</label>
                     <br>
-                    <?php  if (count($apps)>0 or $apps!=false): ?>
+                    <?php  if ($appss!=false or count($appss)>0): ?>
                         <select id="apps" name="apps[]" multiple>
-                            <?php foreach ($apps as $app): ?>
-                               <option value=<?=e($app["nombre"])?>><?=e($app["nombre"])?></option> 
+                            <?php foreach ($appss as $app): ?>
+                               <option value="<?=e($app["nombre"])?>"><?=e($app["nombre"])?></option> 
                             <?php endforeach; ?>
                         </select>
                     <?php else:?>
@@ -146,27 +171,11 @@
         <p>Proyecto final - Quinto semestre</p>
     </footer>
     <?php
-    if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['enviar'])) {
-        $edad = intval($_POST['edad']);
-        $sexo = strval($_POST['sexo']);
-        $grado_esc = strval($_POST['gra']);
-        $horas_g = intval($_POST['horas_pantalla']);
-        $can_app_pro = intval($_POST['apps_pro']);
-        $can_app_no_pro = intval($_POST['apps_nopro']);
-        $edad_pri_tel = intval($_POST['edcel']);
-        $afecta_escuela = strval($_POST['ren']);
-        $sin_telef = strval($_POST['sen']);
-        $uso_telef = strval($_POST['uso']);
-        $moderacion = strval($_POST['mod']);
-        $uso_dormir = strval($_POST['uso_dor']);
-        $afecta_dormir = strval($_POST['sue']);
-        $hr_produc = intval($_POST['horas_pro']);
-        $hr_no_produc = intval($_POST['horas_nopro']);
-        $apps = $_POST['apps'] ?? [];
-        anadir_encuesta($edad, $sexo, $grado_esc, $horas_g, $can_app_pro, $can_app_no_pro, $apps, $edad_pri_tel, $afecta_escuela, $sin_telef, $uso_telef, $moderacion, $uso_dormir, $afecta_dormir, $hr_produc, $hr_no_produc
-        );
-        echo "Encuesta registrada correctamente";
-    }
+        if ($resultado === true) {
+            echo "Encuesta registrada correctamente.";
+        }elseif ($resultado === false) {
+            echo "No se pudo registrar la encuesta.";
+        }
     ?>
 </body>
 </html>

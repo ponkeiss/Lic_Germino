@@ -88,6 +88,8 @@
         global $conexion;
 
         try{
+            //iniciamos una trancicion
+            $conexion->beginTransaction();
             //realizamos un insert para guardar losd atos de la encuesta
             $sql="INSERT INTO encuesta(edad, sexo, grado_escolar, horas_general, cant_app_pro, 
                 cant_app_no_pro, edad_pri_tel, afecta_escuela, sin_telefono, uso_telefono, 
@@ -122,33 +124,31 @@
             $sql2="SELECT id FROM aplicaciones
             WHERE nombre = ?";
 
-            //definimos una variables
-            $id_apps=[];
-            $i=0;
             $consulta2=$conexion->prepare($sql2);
+
+            //insertar las aplicaciones con las encuesta con la que iba
+            $sql3="INSERT INTO detalle_encuesta(encuesta_ID, aplicaciones_ID) VALUES
+            (?,?)";
+
+            $consulta3=$conexion->prepare($sql3);
 
             //hacemos un foreach para que se aguarde las veces que hay aplicaciones
             foreach($apps_usadas as $app_usada){
                 $consulta2->execute([
                     $app_usada
                 ]);
-                $id_apps[$i]=$consulta2->fetch(PDO::FETCH_ASSOC);
-                $i++;   
-            }
 
-            //insertar las aplicaciones con las encuesta con la que iba
-            $sql="INSERT detalle_encuesta(encuesta_ID, aplicaciones_ID) VALUES
-            (?,?)";
+                //obtenemos solo el id
+                $id_app=$consulta2->fetchColumn();
 
-            $consulta3=$conexion->prepare($sql);
-
-            //realizamos una cantidad de inserte segun las aplicaciones escogidas 
-            foreach($id_apps as $id_app){
-                $consulta3->execute([
-                    $id_encuesta['id'],
+                //realizamos una cantidad de inserte segun las aplicaciones escogidas
+                 $consulta3->execute([
+                    $id_encuesta,
                     $id_app
                 ]);
             }
+            // Confirmar todos los cambios
+            $conexion->commit();
             return true;
         }catch(PDOException $e){
             error_log("Error al insertar los datos de la encuesta en anadir_encuesta(): ". $e->getMessage());
