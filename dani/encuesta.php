@@ -45,7 +45,7 @@
                 <section>
                     <h3>Datos generales</h3>
                     <label>Ingresa tu edad:</label>
-                    <input type="number" name="edad" min=0 required>
+                    <input type="number" name="edad" min=0 max=122 required>
                     <br><br>
                     <label>¿Cuál es tu sexo?</label>
                     <br>
@@ -68,15 +68,15 @@
                     <h3>Uso del celular</h3>
                     <label>¿Cuántas horas pasas en pantalla al día?</label>
                     <br>
-                    <input type="number" name="horas_pantalla" min=0 required>
+                    <input type="number" name="horas_pantalla" min=0 max=24 required>
                     <br><br>
                     <label>¿Cuántas horas de las que usas el celular son para aplicaciones productivas?</label>
                     <br>
-                    <input type="number" name="horas_pro" min=0 required>
+                    <input type="number" name="horas_pro" min=0 max=24 required>
                     <br><br>
                     <label>¿Cuántas horas de las que usas el celular son para aplicaciones no productivas?</label>
                     <br>
-                    <input type="number" name="horas_nopro" min=0 required>
+                    <input type="number" name="horas_nopro" min=0 max=24 required>
                     <br><br>
                     <label>¿Cuáles son las aplicaciones que mas usas?</label>
                     <br>
@@ -94,15 +94,15 @@
                     <br><br>
                     <label>¿Cuántas de las aplicaciones que mas usas son productivas?</label>
                     <br>
-                    <input type="number" name="apps_pro" min=0 required>
+                    <input type="number" name="apps_pro" min=0 max=225 required>
                     <br><br>
                     <label>¿Cuántas de las aplicaciones que mas usas no son productivas?</label>
                     <br>
-                    <input type="number" name="apps_nopro" min=0 required>
+                    <input type="number" name="apps_nopro" min=0 max=225 required>
                     <br><br>
                     <label>¿A qué edad tuviste tu primer celular?</label>
                     <br>
-                    <input type="number" name="edcel" min=0 required>
+                    <input type="number" name="edcel" min=0 max=122 required>
                     <br><br>
                 </section>
                 <section>

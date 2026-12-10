@@ -36,7 +36,7 @@
                 <a href="eliminar_app.php">Eliminar aplicaciones</a>
                 <a href="modificar_app.php">Modicar aplicacion</a>
             </li>
-</nav>
+        </nav>
     </header>
     <main class="cuerpo">
         <form method="POST" action="" enctype="multipart/form-data">

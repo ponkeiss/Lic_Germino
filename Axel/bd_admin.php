@@ -14,7 +14,7 @@
     $encuesta=encuesta();
     $detalles_encuesta=detalle_encuesta();
 ?>
-//ver las tablas de base de datos
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

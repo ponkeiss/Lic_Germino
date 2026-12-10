@@ -71,7 +71,7 @@
                     if($ex==true){
                         echo "Se modifico corretamente";
                     }else{
-                        echo "No se pudo modificar :c"
+                        echo "No se pudo modificar :c";
                     }
                 }
             ?>
