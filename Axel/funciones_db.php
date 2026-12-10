@@ -183,4 +183,61 @@
             $aplicaciones_ID
         ]);
     }
+
+    // funcionsillas para los reportes
+
+    function reporte_apps() {
+        global $conexion;
+        $sql = "SELECT
+                    a.nombre,
+                    COUNT(DISTINCT d.encuesta_ID) AS cantidad
+                FROM aplicaciones a
+                INNER JOIN detalle_encuesta d
+                    ON a.ID = d.aplicaciones_ID
+                GROUP BY a.ID, a.nombre
+                ORDER BY cantidad DESC";
+        $consulta = $conexion->query($sql);
+        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    function reporte_productivas() {
+        global $conexion;
+        $sql = "SELECT
+                    COALESCE(SUM(horas_produc), 0) AS total,
+                    COALESCE(AVG(horas_produc), 0) AS promedio,
+                    COUNT(*) AS estudiantes
+                FROM encuesta";
+        $consulta = $conexion->query($sql);
+        return $consulta->fetch(PDO::FETCH_ASSOC);
+    }
+
+    function reporte_no_productivas() {
+        global $conexion;
+        $sql = "SELECT
+                    COALESCE(SUM(horas_no_produc), 0) AS total,
+                    COALESCE(AVG(horas_no_produc), 0) AS promedio,
+                    COUNT(*) AS estudiantes
+                FROM encuesta";
+        $consulta = $conexion->query($sql);
+        return $consulta->fetch(PDO::FETCH_ASSOC);
+    }
+
+    function reporte_edades() {
+        global $conexion;
+        $sql = "SELECT
+                    CASE
+                        WHEN edad BETWEEN 0 AND 15 THEN '0-12 años'
+                        WHEN edad BETWEEN 13 AND 18 THEN '12-18 años'
+                        WHEN edad BETWEEN 19 AND 45 THEN '19-45 años'
+                        ELSE '45 años o más'
+                    END AS grupo,
+                    SUM(horas_general) AS total,
+                    COUNT(*) AS estudiantes
+                FROM encuesta
+                GROUP BY grupo
+                ORDER BY MIN(edad)";
+        $consulta = $conexion->query($sql);
+        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+    }
+
 ?>
