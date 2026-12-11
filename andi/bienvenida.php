@@ -38,10 +38,17 @@
             Dependencia: Estar sin batería o lejos del teléfono genera incomodidad o ansiedad en muchas personas.
             En resumen, el problema no es tener el celular, sino perder el control del tiempo y dejar que desplace el descanso, la concentración y las actividades escolares.
         </p>
-        <div class="contenido">
-        <p>Según datos de la Organización para la Cooperación y el Desarrollo Económicos (OCDE) en México el teléfono celular se utiliza principalmente para la comunicación y el entretenimiento, encabezando la lista la mensajería instantánea con un 90.8 %, seguida por el acceso a contenido de audio y video (77.8 %) y a redes sociales (76.3 %). En un segundo plano aparecen actividades más prácticas o recreativas, como tránsito y navegación (45.7 %), jugar (33.1 %), adquirir bienes o servicios (31.5 %), editar fotos o videos (29.1 %) y acceder a banca móvil (25.2 %).
-        </p>
-        <img src="../img/graficon.jpg" alt="grafiquin">
+       <div class="contenido-grafica">
+            <p>Según datos de la Organización para la Cooperación y el Desarrollo Económicos (OCDE) en México el teléfono celular se utiliza principalmente para la comunicación y el entretenimiento, encabezando la lista la mensajería instantánea con un 90.8 %, seguida por el acceso a contenido de audio y video (77.8 %) y a redes sociales (76.3 %). En un segundo plano aparecen actividades más prácticas o recreativas, como tránsito y navegación (45.7 %), jugar (33.1 %), adquirir bienes o servicios (31.5 %), editar fotos o videos (29.1 %) y acceder a banca móvil (25.2 %).</p>
+
+            <div class="carrusel">
+                <img src="../img/graficon.jpg" class="imagen activa" alt="Gráfica">
+                <img src="../img/joroba.jpg" class="imagen" alt="Joroba">
+                <img src="../img/mente.jpg" class="imagen" alt="Mente">
+
+                <button type="button" id="anterior">❮</button>
+                <button type="button" id="siguiente">❯</button>
+            </div>
         </div>
         <p>
             Si nos ponemos a pensarlo dos segundos, el celular se convirtió en nuestro compañero más fiel: nos despierta en la mañana, nos salva cuando no entendemos un tema, nos guía cuando nos perdemos y nos conecta con todo el mundo desde la palma de la mano. Nadie puede negar que es una herramienta increíble que nos facilita la vida como estudiantes.
@@ -60,5 +67,6 @@
             ojito que contestar esta encuesta no cura la adicción al fonsito, pero sí nos ayuda a recaudar datos para nuestra basesita y que asi nuestro equipo tal vez no repruebe. Prometemos no juzgar si tu app más usada es TikTok por ver videos de gatitos con ia bailando.
         </p>
     </form>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -292,3 +292,63 @@ button{
         top: -40%;
     }
 }
+
+@media (max-width: 600px) {
+
+    .menu_crud {
+        position: relative;
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu_crud input {
+        display: none;
+    }
+
+    .boton_menu {
+        display: block;
+        background: #26364b;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .menu_crud ul {
+        display: none;
+        list-style: none;
+        padding: 0;
+        margin-top: 5px;
+        background: #26364b;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .menu_crud input:checked ~ ul {
+        display: block;
+    }
+
+    .menu_crud li {
+        display: block;
+    }
+
+    .menu_crud a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 14px;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .menu_crud a:hover {
+        background: #5d83b4;
+    }
+}
+
+@media (min-width: 601px) {
+    .boton_menu,
+    .menu_crud input {
+        display: none;
+    }
+}
