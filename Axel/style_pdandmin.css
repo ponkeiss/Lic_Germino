@@ -93,6 +93,15 @@ main p{
     color: #34465e;
 }
 
+button{
+    background: linear-gradient(rgb(72, 78, 132), #223154, #404aa8);
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: auto;
+    margin: 0;
+}
+
 /* BARRA DE NAVEGACIÓN */
 
 .navegacion{
