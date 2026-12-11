@@ -137,7 +137,7 @@
                     </a>
                 </li>
                 <li class="list">
-                    <a href="../Axel/agregar_admins.php">
+                    <a href="../Axel/menu_html.php">
                         <span class="icon">
                             <ion-icon name="cloud-upload-outline"></ion-icon>
                         </span>

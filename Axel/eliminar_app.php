@@ -21,6 +21,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style_pdandmin.css">
     <title>Eliminar aplicacion</title>
 </head>
 <body>
@@ -28,11 +29,11 @@
         <h1>Eliminar aplicaciones</h1>
         <div class="menu_crud">
             <li>
-                <a href="agregar_admin.php">Registrar administradores</a>
+                <a href="agregar_admins.php">Registrar administradores</a>
                 <a href="eliminar_admin.php">Eliminar administradores</a>
+                <a href="modificar_admin.php">Modicar administrador</a>
                 <a href="agregar_app.php">Agregar aplicaciones</a>
                 <a href="eliminar_app.php">Eliminar aplicaciones</a>
-                <a href="modificar_admin.php">Modicar administrador</a>
                 <a href="modificar_app.php">Modicar aplicacion</a>
             </li>
         </div>
@@ -85,8 +86,10 @@
             <?php endif;?>
         </div>
     </main>
-    <footer>
-        (menu)
+    <footer class="btn">
+        <a href="menu_html.php">
+            <button type="submit" name="regresar">Regresar</button>
+        </a>
     </footer>
 </body>
 </html>

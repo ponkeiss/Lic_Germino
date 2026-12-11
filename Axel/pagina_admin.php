@@ -54,7 +54,7 @@
                     </a>
                 </li>
                 <li class="list">
-                    <a href="agregar_admins.php">
+                    <a href="menu_html.php">
                         <span class="icon">
                             <ion-icon name="cloud-upload-outline"></ion-icon>
                         </span>
