@@ -15,7 +15,7 @@
         <input type="string" step="any" name="user" id="user" required>
         <br>
         <label for="pass">Password:</label>
-        <input type="string" step="any" name="pass" id="pass" required>
+        <input type="password" step="any" name="pass" id="pass" required>
         <br><br>
         <button type="submit" name="login">Login</button>
     </form>
