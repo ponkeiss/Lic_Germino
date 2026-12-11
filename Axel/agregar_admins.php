@@ -84,7 +84,7 @@
                 <li class="list">
                     <a href="../andi/reportes_admin.php">
                         <span class="icon">
-                            <ion-icon name="camera-outline"></ion-icon>
+                            <ion-icon name="document-text-outline"></ion-icon>
                         </span>
                         <span class="text">Reportes</span>
                     </a>
