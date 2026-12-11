@@ -14,10 +14,21 @@
         $pro = reporte_productivas();
         $no_pro = reporte_no_productivas();
         $edades = reporte_edades();
+        //$hr_general = reporte_general();
     } catch (PDOException $e) {
         exit("Ocurrió un error al consultar los reportes.");
         exit("Ocurrió un error al consultar los reportes.");
     }
+
+    // Datos para las gráficas (se pasan a JavaScript como JSON seguro)
+    $val = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE;
+    $gra_apps_nom = json_encode(array_column($apps, 'nombre'), $val);
+    $gra_apps_dat = json_encode(array_map('intval', array_column($apps, 'cantidad')), $val);
+    $gra_prod = json_encode([(float)$pro['total'], (float)$no_pro['total']], $val);
+    $gra_prod_pro = json_encode([round((float)$pro['promedio'], 2), round((float)$no_pro['promedio'], 2)], $val);
+    $gra_edades = json_encode(array_column($edades, 'grupo'), $val);
+    $gra_edad_hr= json_encode(array_map('floatval', array_column($edades, 'total')), $val);
+    $gra_edad_stu = json_encode(array_map('intval', array_column($edades, 'estudiantes')), $val);
 
 ?>
 <!DOCTYPE html>
@@ -27,6 +38,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reportes</title>
     <link rel="stylesheet" href="../Axel/style_pdandmin.css">
+    <style>
+        .grafica { 
+            position: relative; 
+            width: 100%; 
+            max-width: 640px; 
+            height: 300px; 
+            margin: 1rem auto; 
+        }
+    </style>
 </head>
 <body>
     <header class="titulo">
@@ -56,12 +76,14 @@
                         <?php endforeach; ?>
                     </table>
                 <?php endif; ?>
+                <div class="grafica"><canvas id="graficaApps"></canvas></div>
                 <br><hr>
             </section>
         </div>
         <div class="r2">
             <h3>Reporte de horas en apps productivas</h3>
             <section class="reporte">
+                <!--<?=intval($hr_general);?>-->
                 <br>
                 <h4>- Total de horas:</h4>
                 <p>
@@ -86,6 +108,9 @@
                 <p>
                     <?= number_format($no_pro['promedio'], 2) ?> horas
                 </p>
+                <br><hr>
+                <h3>Comparación con aplicaciones productivas y no productivas:</h4>
+                <div class="grafica"><canvas id="graficaProductividad" aria-label="Horas productivas contra no productivas" role="img"></canvas></div>
                 <br><hr>
             </section>
         </div>
@@ -118,6 +143,7 @@
                 <br>
             </section>
         </div>
+        <div class="grafica"><canvas id="graficaEdades"></canvas></div>
     </main>
     <footer>
         <nav class="navegacion" aria-label="Navegación principal">
@@ -167,6 +193,94 @@
     </footer>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        const colores = ['#573fdd', '#1fb2cc', '#f9474a', '#43e197', '#3f2bf0',
+                         '#9bd829', '#d564b5', '#c94a57', '#7fdb9c', '#d785ab'];
+
+         const colores2 = ['#4141ec', '#ed8114', '#ec2226', '#4ed7cc', '#3f2bf0',
+                         '#f1c011', '#bd5ba2', '#e56673', '#53cb8b', '#e2cbc1'];
+
+        // 1) Estudiantes por aplicación (barras horizontales)
+        const elApps = document.getElementById('graficaApps');
+        if (elApps) {
+            new Chart(elApps, {
+                type: 'bar',
+                data: {
+                    labels: <?= $gra_apps_nom ?>,
+                    datasets: [{
+                        label: 'Estudiantes que la utilizan',
+                        data: <?= $gra_apps_dat ?>,
+                        backgroundColor: colores
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+                }
+            });
+        }
+
+        // 2) Productivas vs. no productivas (dona: total) 
+        new Chart(document.getElementById('graficaProductividad'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Productivas', 'No productivas'],
+                datasets: [{
+                    data: <?= $gra_prod ?>,
+                    backgroundColor: ['#3f2bf0', '#f9474a']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => {
+                                const prom = <?= $gra_prod_pro ?>[ctx.dataIndex];
+                                return `${ctx.label}: ${ctx.parsed} h (promedio ${prom} h)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 3) Horas por grupo de edad (barras + estudiantes en tooltip)
+        const elEdades = document.getElementById('graficaEdades');
+        if (elEdades){
+            const estudiantes = <?= $gra_edad_stu?>;
+            new Chart(elEdades, {
+                type: 'bar',
+                data: {
+                    labels: <?= $gra_edades ?>,
+                    datasets: [{
+                        label: 'Total de horas en el móvil',
+                        data: <?= $gra_edad_hr ?>,
+                        backgroundColor: colores2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                afterLabel: (ctx) => `Estudiantes: ${estudiantes[ctx.dataIndex]}`
+                            }
+                        }
+                    },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+    </script>
 
     <script src="script.js"></script>
 </body>

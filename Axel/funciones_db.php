@@ -35,7 +35,7 @@
             $db_contra="";
 
             //Hacemos un if para diferentes casos y si no hay ningun dato da false
-            if(isset($encontrado)){
+            if($encontrado){
                 $db_contra=$encontrado['contrasena'];
 
                 //verificamos la contraseña si es correcta almacena los datos del administrador y devuelve un arreglo
@@ -252,10 +252,10 @@
                     a.nombre,
                     COUNT(DISTINCT d.encuesta_ID) AS cantidad
                 FROM aplicaciones a
-                INNER JOIN detalle_encuesta d
+                LEFT JOIN detalle_encuesta d
                     ON a.ID = d.aplicaciones_ID
                 GROUP BY a.ID, a.nombre
-                ORDER BY cantidad DESC";
+                ORDER BY cantidad DESC, a.nombre ASC";
         $consulta = $conexion->query($sql);
         return $consulta->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -286,8 +286,8 @@
         global $conexion;
         $sql = "SELECT
                     CASE
-                        WHEN edad BETWEEN 0 AND 15 THEN '0-12 años'
-                        WHEN edad BETWEEN 13 AND 18 THEN '12-18 años'
+                        WHEN edad BETWEEN 0 AND 12 THEN '0-12 años'
+                        WHEN edad BETWEEN 13 AND 18 THEN '13-18 años'
                         WHEN edad BETWEEN 19 AND 45 THEN '19-45 años'
                         ELSE '45 años o más'
                     END AS grupo,
@@ -300,4 +300,10 @@
         return $consulta->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /*function reporte_general(){
+        global $conexion;
+        $sql = "SELECT sum(horas_general) as hr_gen FROM encuesta";
+        $consulta = $conexion->query($sql);
+        return $consulta->fetchColumn();
+    }*/
 ?>

@@ -331,10 +331,10 @@
                  . implode(", ", $cam)
                 . " WHERE usuario = ?";
 
-            $valores[] = $usuario_actual;
+                $datos[] = $user_act;
 
                 $consulta = $conexion->prepare($sql);
-                $consulta->execute($valores);
+                $consulta->execute($datos);
 
                 return true;
 

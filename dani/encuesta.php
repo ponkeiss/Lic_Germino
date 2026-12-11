@@ -148,7 +148,7 @@
                     <br>
                     <select name="uso" required>
                         <option value="" selected hidden>Selecciona</option>
-                        <option value="entretenimiento">Entretenimiento</option>
+                        <option value="entrenimiento">Entretenimiento</option>
                         <option value="estudio">Estudio</option>
                         <option value="trabajo">Trabajo</option>
                     </select>

@@ -1,5 +1,6 @@
 <?php
     require_once "crud.php";
+    require_once "funciones_db.php";
     session_start();
     /*
     if (!isset($_SESSION['datos']['autenticado']) ||
@@ -13,7 +14,7 @@
         $user=strval($_POST['user']);
         $conta=strval($_POST['contra']);
 
-        agregar_admin($user, $conta);
+        $ex=agregar_admin($user, $conta);
     }
 ?>
 <!DOCTYPE html>
@@ -25,16 +26,19 @@
     <title>Crud</title>
 </head>
 <body>
-    <div class="menu_crud">
-        <li>
-            <a href="agregar_admins.php">Registrar administradores</a>
-            <a href="eliminar_admin.php">Eliminar administradores</a>
-            <a href="modificar_admin.php">Modicar administrador</a>
-            <a href="agregar_app.php">Agregar aplicaciones</a>
-            <a href="eliminar_app.php">Eliminar aplicaciones</a>
-            <a href="modificar_app.php">Modicar aplicacion</a>
-        </li>
-    </div>
+    <header class="titulo">
+        <h1>CRUD</h1>
+        <nav class="menu_crud">
+            <li>
+                <a href="agregar_admins.php">Registrar administradores</a>
+                <a href="eliminar_admin.php">Eliminar administradores</a>
+                <a href="modificar_admin.php">Modicar administrador</a>
+                <a href="agregar_app.php">Agregar aplicaciones</a>
+                <a href="eliminar_app.php">Eliminar aplicaciones</a>
+                <a href="modificar_app.php">Modicar aplicacion</a>
+            </li>
+        </nav>
+    </header>
     <main class="cuerpo">
         <form method="POST" action="" enctype="multipart/form-data">
             <div class="formulario">
@@ -51,6 +55,15 @@
             <div class="boton">
                 <button type="submit" name="registrar">Registrar</button>
             </div>
+            <?php
+                if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['registrar'])){
+                    if($ex==true){
+                        echo "<p>Se registro correctamente</p>";
+                    }elseif($ex==false){
+                        echo "<p>No se pudo registrar</p>";
+                    }
+                }
+            ?>
         </form>
     </main>
     <footer>

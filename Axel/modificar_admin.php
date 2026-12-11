@@ -1,6 +1,6 @@
 <?php
     require_once "crud.php";
-    require_once "bd_admin.php";
+    require_once "funciones_db.php";
     session_start();
     $administradores=administradores();
     /*
@@ -13,8 +13,8 @@
     */
 
     if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])){
-        $user_act=strval($_POST['app']);
-        $nuevo_user=strval($_POST['app2']);
+        $user_act=strval($_POST['user']);
+        $nuevo_user=strval($_POST['user2']);
         $ex=modificar_admin($user_act, $nuevo_user);
     }
 ?>
@@ -59,6 +59,15 @@
             <div class="boton">
                 <button type="submit" name="modificar">Modificar</button>
             </div>
+            <?php
+                if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])){
+                    if($ex==true){
+                        echo "<p>Se modifico correctamente</p>";
+                    }elseif($ex==false){
+                        echo "<p>No se pudo modificar</p>";
+                    }
+                }
+            ?>
         </form>
         <div class='tabla'>
             <h3>Administradores</h3>
@@ -68,7 +77,6 @@
                         <tr>
                             <th>ID</th>
                             <th>Usuario</th>
-                            <th>contraseña</th>
                             <th>Imagen</th>
                         </tr>
                     </thead>

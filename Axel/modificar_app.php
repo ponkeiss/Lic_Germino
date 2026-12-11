@@ -1,6 +1,6 @@
 <?php
     require_once "crud.php";
-    require_once "bd_admin.php";
+    require_once "funciones_db.php";
     session_start();
     $aplicaciones=aplicaciones();
     /*
@@ -71,7 +71,7 @@
                 if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])){
                     if($ex==true){
                         echo "Se modifico corretamente";
-                    }else{
+                    }elseif($ex==false){
                         echo "No se pudo modificar :c";
                     }
                 }
@@ -87,7 +87,6 @@
                             <th>Nombre</th>
                             <th>zona_productiva</th>
                             <th>Descripcion</th>
-                            <th>Agregado</th>
                         </tr>
                     </thead>
 
