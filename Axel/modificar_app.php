@@ -1,6 +1,6 @@
 <?php
     require_once "crud.php";
-    require_once "bd_admin.php";
+    require_once "funciones_db.php";
     session_start();
     $aplicaciones=aplicaciones();
     /*
@@ -24,6 +24,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style_pdandmin.css">
     <title>Modificar app</title>
 </head>
 <body>
@@ -31,11 +32,11 @@
         <h1>Modificar aplicaciones</h1>
         <div class="menu_crud">
             <li>
-                <a href="agregar_admin.php">Registrar administradores</a>
+                <a href="agregar_admins.php">Registrar administradores</a>
                 <a href="eliminar_admin.php">Eliminar administradores</a>
+                <a href="modificar_admin.php">Modicar administrador</a>
                 <a href="agregar_app.php">Agregar aplicaciones</a>
                 <a href="eliminar_app.php">Eliminar aplicaciones</a>
-                <a href="modificar_admin.php">Modicar administrador</a>
                 <a href="modificar_app.php">Modicar aplicacion</a>
             </li>
         </div>
@@ -70,7 +71,7 @@
                 if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])){
                     if($ex==true){
                         echo "Se modifico corretamente";
-                    }else{
+                    }elseif($ex==false){
                         echo "No se pudo modificar :c";
                     }
                 }
@@ -86,7 +87,6 @@
                             <th>Nombre</th>
                             <th>zona_productiva</th>
                             <th>Descripcion</th>
-                            <th>Agregado</th>
                         </tr>
                     </thead>
 

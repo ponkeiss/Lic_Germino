@@ -1,6 +1,6 @@
 <?php
     require_once "crud.php";
-    require_once "bd_admin.php";
+    require_once "funciones_db.php";
     session_start();
     $administradores=administradores();
     /*
@@ -13,8 +13,8 @@
     */
 
     if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])){
-        $user_act=strval($_POST['app']);
-        $nuevo_user=strval($_POST['app2']);
+        $user_act=strval($_POST['user']);
+        $nuevo_user=strval($_POST['user2']);
         $ex=modificar_admin($user_act, $nuevo_user);
     }
 ?>
@@ -23,6 +23,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style_pdandmin.css">
     <title>Modificar admin</title>
 </head>
 <body>
@@ -30,11 +31,11 @@
         <h1>Modicar datos de admin</h1>
         <div class="menu_crud">
             <li>
-                <a href="agregar_admin.php">Registrar administradores</a>
+                <a href="agregar_admins.php">Registrar administradores</a>
                 <a href="eliminar_admin.php">Eliminar administradores</a>
+                <a href="modificar_admin.php">Modicar administrador</a>
                 <a href="agregar_app.php">Agregar aplicaciones</a>
                 <a href="eliminar_app.php">Eliminar aplicaciones</a>
-                <a href="modificar_admin.php">Modicar administrador</a>
                 <a href="modificar_app.php">Modicar aplicacion</a>
             </li>
         </div>
@@ -58,6 +59,15 @@
             <div class="boton">
                 <button type="submit" name="modificar">Modificar</button>
             </div>
+            <?php
+                if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])){
+                    if($ex==true){
+                        echo "<p>Se modifico correctamente</p>";
+                    }elseif($ex==false){
+                        echo "<p>No se pudo modificar</p>";
+                    }
+                }
+            ?>
         </form>
         <div class='tabla'>
             <h3>Administradores</h3>
@@ -67,7 +77,6 @@
                         <tr>
                             <th>ID</th>
                             <th>Usuario</th>
-                            <th>contraseña</th>
                             <th>Imagen</th>
                         </tr>
                     </thead>

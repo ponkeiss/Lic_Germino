@@ -20,6 +20,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style_pdandmin.css">
     <title>Vista de base de datos</title>
 </head>
 <body>
@@ -132,7 +133,7 @@
                                 <td><?= e($encues["uso_telefono"]) ?></td>
                                 <td><?= e($encues["moderacion"]) ?></td>
                                 <td><?= e($encues["uso_dormir"]) ?></td>
-                                <td><?= e($encues["sfecta_dormir"]) ?></td>
+                                <td><?= e($encues["afecta_dormir"]) ?></td>
                                 <td><?= e($encues["horas_produc"]) ?></td>
                                 <td><?= e($encues["horas_no_produc"]) ?></td>
                             </tr>
