@@ -98,8 +98,10 @@
             <?php endif;?>
         </div>
     </main>
-    <footer>
-        (menu)
+    <footer class="btn">
+        <a href="menu_html.php">
+            <button type="submit" name="regresar">Regresar</button>
+        </a>
     </footer>
 </body>
 </html>

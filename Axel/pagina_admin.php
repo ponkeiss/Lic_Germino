@@ -54,7 +54,7 @@
                     </a>
                 </li>
                 <li class="list">
-                    <a href="agregar_admins.php">
+                    <a href="menu_html.php">
                         <span class="icon">
                             <ion-icon name="cloud-upload-outline"></ion-icon>
                         </span>
@@ -64,7 +64,7 @@
                 <li class="list">
                     <a href="../andi/reportes_admin.php">
                         <span class="icon">
-                            <ion-icon name="camera-outline"></ion-icon>
+                            <ion-icon name="document-text-outline"></ion-icon>
                         </span>
                         <span class="text">Reportes</span>
                     </a>

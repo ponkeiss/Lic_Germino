@@ -101,19 +101,19 @@
                             <th>ID</th>
                             <th>Edad</th>
                             <th>Sexo</th>
-                            <th>Grado_escolar</th>
-                            <th>Horas_general</th>
-                            <th>Cant_app_pro</th>
-                            <th>Cant_app_no_pro</th>
-                            <th>Edad_pri_tel</th>
-                            <th>Afecta_escuela</th>
-                            <th>sin_telefono</th>
-                            <th>Uso_telefono</th>
+                            <th>Escolaridad</th>
+                            <th>Horas uso</th>
+                            <th>Cant apps produc</th>
+                            <th>Cant apps no produc</th>
+                            <th>Edad primer cel</th>
+                            <th>Afecta escuela</th>
+                            <th>Sin celular</th>
+                            <th>Para que se usa</th>
                             <th>Moderacion</th>
-                            <th>Uso_dormir</th>
-                            <th>Afecta_dormir</th>
-                            <th>Horas_produc</th>
-                            <th>Horas_no_produc</th>
+                            <th>Uso prev dormir</th>
+                            <th>Afecta dormir</th>
+                            <th>Horas produc</th>
+                            <th>Horas no produc</th>
                         </tr>
                     </thead>
 
@@ -175,8 +175,5 @@
             <?php endif;?>
         </div>
     </main>
-    <footer>
-        (menu)
-    </footer>
 </body>
 </html>

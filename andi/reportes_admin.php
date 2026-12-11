@@ -163,7 +163,7 @@
                     </a>
                 </li>
                 <li class="list">
-                    <a href="../Axel/agregar_admins.php">
+                    <a href="../Axel/menu_html.php">
                         <span class="icon">
                             <ion-icon name="cloud-upload-outline"></ion-icon>
                         </span>
@@ -173,7 +173,7 @@
                 <li class="list active">
                     <a href="reportes_admin.php">
                         <span class="icon">
-                            <ion-icon name="camera-outline"></ion-icon>
+                            <ion-icon name="document-text-outline"></ion-icon>
                         </span>
                         <span class="text">Reportes</span>
                     </a>

@@ -63,7 +63,7 @@
                 <br>
             </div>
             <div class="boton">
-                <button type="submit" name="agregar">agregar</button>
+                <button type="submit" name="agregar">Agregar</button>
             </div>
             <?php
                 if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['agregar'])){
@@ -96,8 +96,10 @@
         </form>
 
     </main>
-    <footer>
-        (menu)
+    <footer class="btn">
+        <a href="menu_html.php">
+            <button type="submit" name="regresar">Regresar</button>
+        </a>
     </footer>
 </body>
 </html>
