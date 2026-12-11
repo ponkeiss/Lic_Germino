@@ -2,13 +2,12 @@
     require_once 'funciones_db.php';
     session_start();
 
-    /*
     if (!isset($_SESSION['datos']['autenticado']) ||
         $_SESSION['datos']['autenticado'] !== true) {
 
         header("Location: ../andi/login.php");
         exit();
-    }*/
+    }
         
     $apps=intregar_app_encuesta();
 ?>

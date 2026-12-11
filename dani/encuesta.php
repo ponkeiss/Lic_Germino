@@ -114,7 +114,7 @@
                         <option value="si">Si</option>
                         <option value="no">No</option>
                         <option value="medianamente">Medianamente</option>
-                        <option value="noaplica">No aplica</option>
+                        <option value="no aplica">No aplica</option>
                     </select>
                     <br><br>
                     <label>¿Consideras que el celular afecta tu horario de sueño?</label>
@@ -148,7 +148,7 @@
                     <br>
                     <select name="uso" required>
                         <option value="" selected hidden>Selecciona</option>
-                        <option value="entrenimiento">Entretenimiento</option>
+                        <option value="entretenimiento">Entretenimiento</option>
                         <option value="estudio">Estudio</option>
                         <option value="trabajo">Trabajo</option>
                     </select>

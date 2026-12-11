@@ -2,19 +2,19 @@
     include_once "../Axel/funciones_db.php";
     session_start();
     
-    /*if (!isset($_SESSION['datos']['autenticado']) ||
+    if (!isset($_SESSION['datos']['autenticado']) ||
         $_SESSION['datos']['autenticado'] !== true) {
 
         header("Location: ../andi/login.php");
         exit();
-    }*/
+    }
 
     try {
         $apps = reporte_apps();
         $pro = reporte_productivas();
         $no_pro = reporte_no_productivas();
         $edades = reporte_edades();
-        //$hr_general = reporte_general();
+        $hr_general = reporte_general();
     } catch (PDOException $e) {
         exit("Ocurrió un error al consultar los reportes.");
         exit("Ocurrió un error al consultar los reportes.");
@@ -60,6 +60,7 @@
         <div class="r1">
             <h3>Reporte de horas de uso por aplicaciones en general</h3>
             <section class="reporte">
+                <?=intval($hr_general)." Horas"?>
                 <br>
                 <h4>- Aplicaciones más utilizadas:</h4>
                 <?php if (count($apps) > 0): ?>
@@ -83,7 +84,6 @@
         <div class="r2">
             <h3>Reporte de horas en apps productivas</h3>
             <section class="reporte">
-                <!--<?=intval($hr_general);?>-->
                 <br>
                 <h4>- Total de horas:</h4>
                 <p>

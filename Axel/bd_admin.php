@@ -1,14 +1,14 @@
 <?php
     require_once 'funciones_db.php';
     session_start();
-    /*
+    
     if (!isset($_SESSION['datos']['autenticado']) ||
         $_SESSION['datos']['autenticado'] !== true) {
 
         header("Location: ../andi/login.php");
         exit();
     }
-    */
+    
     $administradores=administradores();
     $aplicaciones=aplicaciones();
     $encuesta=encuesta();

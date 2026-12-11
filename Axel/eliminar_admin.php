@@ -3,14 +3,14 @@
     require_once "crud.php";
     require_once "funciones_db.php";
     $administradores=administradores();
-    /*
+    
     if (!isset($_SESSION['datos']['autenticado']) ||
         $_SESSION['datos']['autenticado'] !== true) {
 
         header("Location: ../andi/login.php");
         exit();
     }
-    */
+    
     if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['eliminar'])){
         $user=strval($_POST['user']);
         $ex=eleminar_admin($user);

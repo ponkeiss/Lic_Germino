@@ -300,10 +300,10 @@
         return $consulta->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    /*function reporte_general(){
+    function reporte_general(){
         global $conexion;
         $sql = "SELECT sum(horas_general) as hr_gen FROM encuesta";
         $consulta = $conexion->query($sql);
         return $consulta->fetchColumn();
-    }*/
+    }
 ?>

@@ -3,14 +3,14 @@
     require_once "funciones_db.php";
     session_start();
     $aplicaciones=aplicaciones();
-    /*
+    
     if (!isset($_SESSION['datos']['autenticado']) ||
         $_SESSION['datos']['autenticado'] !== true) {
 
         header("Location: ../andi/login.php");
         exit();
     }
-    */
+    
     if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['eliminar'])){
         $app=strval($_POST['app']);
         $ex=eleminar_app($app);
